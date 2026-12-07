@@ -1,0 +1,1662 @@
+{
+  "$defs": {
+    "Catalog": {
+      "additionalProperties": false,
+      "description": "Stable IDs for every object that may scope a fact.",
+      "properties": {
+        "certificates": {
+          "additionalProperties": {
+            "$ref": "#/$defs/CertificateDefinition"
+          },
+          "title": "Certificates",
+          "type": "object"
+        },
+        "customers": {
+          "additionalProperties": {
+            "$ref": "#/$defs/CustomerDefinition"
+          },
+          "title": "Customers",
+          "type": "object"
+        },
+        "employee_roles": {
+          "additionalProperties": {
+            "$ref": "#/$defs/EmployeeRoleDefinition"
+          },
+          "title": "Employee Roles",
+          "type": "object"
+        },
+        "entities": {
+          "additionalProperties": {
+            "$ref": "#/$defs/EntityDefinition"
+          },
+          "title": "Entities",
+          "type": "object"
+        },
+        "markets": {
+          "additionalProperties": {
+            "$ref": "#/$defs/MarketDefinition"
+          },
+          "title": "Markets",
+          "type": "object"
+        },
+        "people": {
+          "additionalProperties": {
+            "$ref": "#/$defs/PersonDefinition"
+          },
+          "title": "People",
+          "type": "object"
+        },
+        "products": {
+          "additionalProperties": {
+            "$ref": "#/$defs/ProductDefinition"
+          },
+          "title": "Products",
+          "type": "object"
+        },
+        "sites": {
+          "additionalProperties": {
+            "$ref": "#/$defs/SiteDefinition"
+          },
+          "title": "Sites",
+          "type": "object"
+        },
+        "topics": {
+          "additionalProperties": {
+            "$ref": "#/$defs/TopicDefinition"
+          },
+          "title": "Topics",
+          "type": "object"
+        }
+      },
+      "required": [
+        "entities",
+        "sites",
+        "products"
+      ],
+      "title": "Catalog",
+      "type": "object"
+    },
+    "CertificateDefinition": {
+      "additionalProperties": false,
+      "description": "Certificate vocabulary, never an assertion that a certificate is held.\n\nStatus links reuse existing intent selectors and their scope rules. An empty\nmapping describes a known name for which no status intent is available.",
+      "properties": {
+        "aliases": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Aliases",
+          "type": "array"
+        },
+        "display_name": {
+          "minLength": 1,
+          "title": "Display Name",
+          "type": "string"
+        },
+        "kind": {
+          "default": "certificate",
+          "enum": [
+            "certificate",
+            "recognition"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "recognised_schemes": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Recognised Schemes",
+          "type": "array"
+        },
+        "status_intents": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Status Intents",
+          "type": "object"
+        }
+      },
+      "required": [
+        "display_name"
+      ],
+      "title": "CertificateDefinition",
+      "type": "object"
+    },
+    "CertificationDefinition": {
+      "additionalProperties": false,
+      "description": "One certificate status of one holder: held or (sourced) not held.\n\nContract 2.0 stores certificates once, here. The engine's familiar facts\n``certification.<scheme>.active`` and ``.issuer`` are derived from this record\nin memory (see ``KnowledgeBase``), so dates and evidence live in one place.",
+      "properties": {
+        "approval": {
+          "$ref": "#/$defs/FactApproval"
+        },
+        "certificate_number": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Certificate Number"
+        },
+        "evidence": {
+          "items": {
+            "$ref": "#/$defs/EvidenceReference"
+          },
+          "minItems": 1,
+          "title": "Evidence",
+          "type": "array"
+        },
+        "held": {
+          "title": "Held",
+          "type": "boolean"
+        },
+        "holder": {
+          "$ref": "#/$defs/RoleReference"
+        },
+        "issuer": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Issuer"
+        },
+        "notes": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Notes"
+        },
+        "scheme": {
+          "pattern": "^[a-z0-9]+(?:[._-][a-z0-9]+)*$",
+          "title": "Scheme",
+          "type": "string"
+        },
+        "scope": {
+          "$ref": "#/$defs/FactScope"
+        },
+        "sensitivity": {
+          "default": "internal",
+          "enum": [
+            "public",
+            "internal",
+            "restricted"
+          ],
+          "title": "Sensitivity",
+          "type": "string"
+        },
+        "valid_from": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Valid From"
+        },
+        "valid_until": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Valid Until"
+        }
+      },
+      "required": [
+        "scheme",
+        "holder",
+        "held",
+        "evidence",
+        "approval"
+      ],
+      "title": "CertificationDefinition",
+      "type": "object"
+    },
+    "ContextDefinition": {
+      "additionalProperties": false,
+      "description": "A reusable questionnaire context.\n\nRoles are explicit because a respondent company and a manufacturer in another\ncountry may both appear in one document. A single ambiguous ``company`` field cannot model\nthat safely.",
+      "properties": {
+        "description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Description"
+        },
+        "label": {
+          "minLength": 1,
+          "title": "Label",
+          "type": "string"
+        },
+        "language": {
+          "default": "en",
+          "title": "Language",
+          "type": "string"
+        },
+        "roles": {
+          "additionalProperties": {
+            "$ref": "#/$defs/RoleReference"
+          },
+          "title": "Roles",
+          "type": "object"
+        }
+      },
+      "required": [
+        "label"
+      ],
+      "title": "ContextDefinition",
+      "type": "object"
+    },
+    "CustomerDefinition": {
+      "additionalProperties": false,
+      "description": "A customer whose approved overrides may differ from generic answers.",
+      "properties": {
+        "aliases": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Aliases",
+          "type": "array"
+        },
+        "description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Description"
+        },
+        "legal_name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Legal Name"
+        },
+        "name": {
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "title": "CustomerDefinition",
+      "type": "object"
+    },
+    "EmployeeAssignment": {
+      "additionalProperties": false,
+      "description": "One dated responsibility with an exact, indivisible contact bundle.",
+      "properties": {
+        "additional_facts": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Additional Facts",
+          "type": "array"
+        },
+        "attributes": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "propertyNames": {
+            "enum": [
+              "name",
+              "email",
+              "phone",
+              "role"
+            ]
+          },
+          "title": "Attributes",
+          "type": "object"
+        },
+        "last_used_on": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Last Used On"
+        },
+        "notes": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Notes"
+        },
+        "person_id": {
+          "title": "Person Id",
+          "type": "string"
+        },
+        "role_id": {
+          "title": "Role Id",
+          "type": "string"
+        },
+        "superseded": {
+          "default": false,
+          "title": "Superseded",
+          "type": "boolean"
+        },
+        "valid_from": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Valid From"
+        },
+        "valid_until": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Valid Until"
+        }
+      },
+      "required": [
+        "person_id",
+        "role_id",
+        "attributes"
+      ],
+      "title": "EmployeeAssignment",
+      "type": "object"
+    },
+    "EmployeeConfirmation": {
+      "additionalProperties": false,
+      "description": "Server-attributed confirmation of employee information, not a login.",
+      "properties": {
+        "actor_name": {
+          "minLength": 1,
+          "title": "Actor Name",
+          "type": "string"
+        },
+        "explanation": {
+          "minLength": 1,
+          "title": "Explanation",
+          "type": "string"
+        },
+        "recorded_at": {
+          "format": "date-time",
+          "title": "Recorded At",
+          "type": "string"
+        }
+      },
+      "required": [
+        "actor_name",
+        "recorded_at",
+        "explanation"
+      ],
+      "title": "EmployeeConfirmation",
+      "type": "object"
+    },
+    "EmployeeRoleDefinition": {
+      "additionalProperties": false,
+      "description": "Value-free responsibility vocabulary shared by all of the company's offices.",
+      "properties": {
+        "aliases": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Aliases",
+          "type": "array"
+        },
+        "description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Description"
+        },
+        "name": {
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "title": "EmployeeRoleDefinition",
+      "type": "object"
+    },
+    "EntityDefinition": {
+      "additionalProperties": false,
+      "description": "A legal or operating entity.",
+      "properties": {
+        "aliases": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Aliases",
+          "type": "array"
+        },
+        "description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Description"
+        },
+        "entity_type": {
+          "enum": [
+            "legal_entity",
+            "operating_group"
+          ],
+          "title": "Entity Type",
+          "type": "string"
+        },
+        "name": {
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "entity_type"
+      ],
+      "title": "EntityDefinition",
+      "type": "object"
+    },
+    "EvidenceReference": {
+      "additionalProperties": false,
+      "description": "A precise pointer from one fact to supporting evidence.",
+      "properties": {
+        "locator": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Locator"
+        },
+        "purpose": {
+          "default": "supporting",
+          "enum": [
+            "supporting",
+            "historical"
+          ],
+          "title": "Purpose",
+          "type": "string"
+        },
+        "source_id": {
+          "minLength": 1,
+          "title": "Source Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source_id"
+      ],
+      "title": "EvidenceReference",
+      "type": "object"
+    },
+    "FactApproval": {
+      "additionalProperties": false,
+      "description": "Lifecycle and ownership information used by the auto-fill safety gate.",
+      "properties": {
+        "owner": {
+          "enum": [
+            "quality",
+            "regulatory",
+            "commercial",
+            "finance",
+            "management"
+          ],
+          "title": "Owner",
+          "type": "string"
+        },
+        "review_due": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Review Due"
+        },
+        "status": {
+          "enum": [
+            "approved",
+            "needs_review",
+            "retired"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "verified_on": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Verified On"
+        }
+      },
+      "required": [
+        "status",
+        "owner"
+      ],
+      "title": "FactApproval",
+      "type": "object"
+    },
+    "FactDefinition": {
+      "additionalProperties": false,
+      "description": "One atomic assertion about one catalog subject.",
+      "properties": {
+        "approval": {
+          "$ref": "#/$defs/FactApproval"
+        },
+        "evidence": {
+          "items": {
+            "$ref": "#/$defs/EvidenceReference"
+          },
+          "minItems": 1,
+          "title": "Evidence",
+          "type": "array"
+        },
+        "notes": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Notes"
+        },
+        "predicate": {
+          "pattern": "^[a-z0-9]+(?:[._-][a-z0-9]+)*$",
+          "title": "Predicate",
+          "type": "string"
+        },
+        "scope": {
+          "$ref": "#/$defs/FactScope"
+        },
+        "sensitivity": {
+          "default": "internal",
+          "enum": [
+            "public",
+            "internal",
+            "restricted"
+          ],
+          "title": "Sensitivity",
+          "type": "string"
+        },
+        "subject": {
+          "$ref": "#/$defs/RoleReference"
+        },
+        "valid_from": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Valid From"
+        },
+        "valid_until": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Valid Until"
+        },
+        "value": {
+          "$ref": "#/$defs/FactValue"
+        }
+      },
+      "required": [
+        "subject",
+        "predicate",
+        "value",
+        "evidence",
+        "approval"
+      ],
+      "title": "FactDefinition",
+      "type": "object"
+    },
+    "FactScope": {
+      "additionalProperties": false,
+      "description": "Optional extra conditions beyond the fact's subject.\n\nValues within one dimension are alternatives; populated dimensions are all\nrequired. Omitting a dimension means that it does not constrain the fact.",
+      "properties": {
+        "customers": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Customers",
+          "type": "array"
+        },
+        "manufacturers": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Manufacturers",
+          "type": "array"
+        },
+        "markets": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Markets",
+          "type": "array"
+        },
+        "products": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Products",
+          "type": "array"
+        },
+        "respondents": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Respondents",
+          "type": "array"
+        },
+        "sites": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Sites",
+          "type": "array"
+        }
+      },
+      "title": "FactScope",
+      "type": "object"
+    },
+    "FactValue": {
+      "additionalProperties": false,
+      "description": "A typed value plus optional approved language-specific renderings.\n\n``data`` retains machine-readable meaning. ``display`` is used when exact\napproved wording matters, for example ``24 months`` or a policy statement.",
+      "properties": {
+        "data": {
+          "title": "Data"
+        },
+        "display": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Display",
+          "type": "object"
+        },
+        "type": {
+          "enum": [
+            "text",
+            "boolean",
+            "number",
+            "quantity",
+            "date",
+            "enum",
+            "list",
+            "object"
+          ],
+          "title": "Type",
+          "type": "string"
+        },
+        "unit": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Unit"
+        }
+      },
+      "required": [
+        "type",
+        "data"
+      ],
+      "title": "FactValue",
+      "type": "object"
+    },
+    "GovernanceDefinition": {
+      "additionalProperties": false,
+      "description": "Human ownership and default maintenance expectations.",
+      "properties": {
+        "certification_policy": {
+          "title": "Certification Policy",
+          "type": "string"
+        },
+        "product_context_policy": {
+          "title": "Product Context Policy",
+          "type": "string"
+        },
+        "restricted_data_policy": {
+          "title": "Restricted Data Policy",
+          "type": "string"
+        },
+        "source_of_truth": {
+          "const": "knowledge.json",
+          "default": "knowledge.json",
+          "title": "Source Of Truth",
+          "type": "string"
+        }
+      },
+      "required": [
+        "restricted_data_policy",
+        "certification_policy",
+        "product_context_policy"
+      ],
+      "title": "GovernanceDefinition",
+      "type": "object"
+    },
+    "IntentDefinition": {
+      "additionalProperties": false,
+      "description": "A canonical questionnaire meaning and its observed language variants.",
+      "properties": {
+        "category": {
+          "minLength": 1,
+          "title": "Category",
+          "type": "string"
+        },
+        "description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Description"
+        },
+        "label": {
+          "minLength": 1,
+          "title": "Label",
+          "type": "string"
+        },
+        "questions": {
+          "additionalProperties": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "title": "Questions",
+          "type": "object"
+        },
+        "response_type": {
+          "enum": [
+            "text",
+            "boolean",
+            "number",
+            "quantity",
+            "date",
+            "choice",
+            "list",
+            "object"
+          ],
+          "title": "Response Type",
+          "type": "string"
+        },
+        "selector": {
+          "$ref": "#/$defs/IntentSelector"
+        },
+        "semantics": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/IntentSemantics"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "value_transform": {
+          "default": "identity",
+          "enum": [
+            "identity",
+            "invert_boolean"
+          ],
+          "title": "Value Transform",
+          "type": "string"
+        }
+      },
+      "required": [
+        "label",
+        "category",
+        "questions",
+        "selector",
+        "response_type"
+      ],
+      "title": "IntentDefinition",
+      "type": "object"
+    },
+    "IntentSelector": {
+      "additionalProperties": false,
+      "description": "Declarative instruction for resolving an intent to a fact.",
+      "properties": {
+        "employee_role": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Employee Role"
+        },
+        "inherit_product_facts": {
+          "default": true,
+          "title": "Inherit Product Facts",
+          "type": "boolean"
+        },
+        "predicate": {
+          "pattern": "^[a-z0-9]+(?:[._-][a-z0-9]+)*$",
+          "title": "Predicate",
+          "type": "string"
+        },
+        "subject_role": {
+          "minLength": 1,
+          "title": "Subject Role",
+          "type": "string"
+        }
+      },
+      "required": [
+        "subject_role",
+        "predicate"
+      ],
+      "title": "IntentSelector",
+      "type": "object"
+    },
+    "IntentSemantics": {
+      "additionalProperties": false,
+      "description": "Meaning independent of the native cell/control used to write it.",
+      "properties": {
+        "answer_kind": {
+          "enum": [
+            "status",
+            "frequency",
+            "description",
+            "name",
+            "list",
+            "number",
+            "quantity",
+            "date",
+            "text",
+            "object"
+          ],
+          "title": "Answer Kind",
+          "type": "string"
+        },
+        "requires_topic_context": {
+          "default": false,
+          "title": "Requires Topic Context",
+          "type": "boolean"
+        },
+        "topic": {
+          "minLength": 1,
+          "title": "Topic",
+          "type": "string"
+        }
+      },
+      "required": [
+        "topic",
+        "answer_kind"
+      ],
+      "title": "IntentSemantics",
+      "type": "object"
+    },
+    "KnowledgeMetadata": {
+      "additionalProperties": false,
+      "description": "Identity and governance for the complete knowledge base.",
+      "properties": {
+        "default_language": {
+          "default": "en",
+          "title": "Default Language",
+          "type": "string"
+        },
+        "default_profile": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Default Profile"
+        },
+        "governance": {
+          "$ref": "#/$defs/GovernanceDefinition"
+        },
+        "knowledge_base_id": {
+          "minLength": 1,
+          "title": "Knowledge Base Id",
+          "type": "string"
+        },
+        "title": {
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
+        },
+        "updated_on": {
+          "format": "date",
+          "title": "Updated On",
+          "type": "string"
+        }
+      },
+      "required": [
+        "knowledge_base_id",
+        "title",
+        "updated_on",
+        "governance"
+      ],
+      "title": "KnowledgeMetadata",
+      "type": "object"
+    },
+    "MarketDefinition": {
+      "additionalProperties": false,
+      "description": "A regulatory or commercial market such as EU, GB, or US.",
+      "properties": {
+        "aliases": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Aliases",
+          "type": "array"
+        },
+        "description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Description"
+        },
+        "name": {
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "title": "MarketDefinition",
+      "type": "object"
+    },
+    "PersonDefinition": {
+      "additionalProperties": false,
+      "description": "An employee who may be selected for a run-specific document role.",
+      "properties": {
+        "active": {
+          "default": true,
+          "title": "Active",
+          "type": "boolean"
+        },
+        "aliases": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Aliases",
+          "type": "array"
+        },
+        "description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Description"
+        },
+        "name": {
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "organization_id": {
+          "minLength": 1,
+          "title": "Organization Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "organization_id"
+      ],
+      "title": "PersonDefinition",
+      "type": "object"
+    },
+    "ProductDefinition": {
+      "additionalProperties": false,
+      "description": "A product family or variant, optionally inheriting family-level facts.",
+      "properties": {
+        "aliases": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Aliases",
+          "type": "array"
+        },
+        "approved_manufacturers": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Approved Manufacturers",
+          "type": "array"
+        },
+        "approved_sites": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Approved Sites",
+          "type": "array"
+        },
+        "default_manufacturer": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Default Manufacturer"
+        },
+        "default_site": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Default Site"
+        },
+        "description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Description"
+        },
+        "name": {
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "parent_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Parent Id"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "title": "ProductDefinition",
+      "type": "object"
+    },
+    "ResolutionPolicy": {
+      "additionalProperties": false,
+      "description": "Non-negotiable conditions for deterministic auto-fill.",
+      "properties": {
+        "model_may_generate_answers": {
+          "const": false,
+          "default": false,
+          "title": "Model May Generate Answers",
+          "type": "boolean"
+        },
+        "on_ambiguous_fact": {
+          "const": "manual_review",
+          "default": "manual_review",
+          "title": "On Ambiguous Fact",
+          "type": "string"
+        },
+        "on_expired_fact": {
+          "const": "manual_review",
+          "default": "manual_review",
+          "title": "On Expired Fact",
+          "type": "string"
+        },
+        "on_missing_context": {
+          "const": "manual_review",
+          "default": "manual_review",
+          "title": "On Missing Context",
+          "type": "string"
+        },
+        "on_missing_fact": {
+          "const": "manual_review",
+          "default": "manual_review",
+          "title": "On Missing Fact",
+          "type": "string"
+        },
+        "on_restricted_fact": {
+          "const": "manual_review",
+          "default": "manual_review",
+          "title": "On Restricted Fact",
+          "type": "string"
+        },
+        "on_review_overdue": {
+          "const": "manual_review",
+          "default": "manual_review",
+          "title": "On Review Overdue",
+          "type": "string"
+        },
+        "preserve_existing_answers": {
+          "default": true,
+          "title": "Preserve Existing Answers",
+          "type": "boolean"
+        }
+      },
+      "title": "ResolutionPolicy",
+      "type": "object"
+    },
+    "RoleReference": {
+      "additionalProperties": false,
+      "description": "One object assigned to a semantic role in a questionnaire context.",
+      "properties": {
+        "id": {
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "entity",
+            "site",
+            "product",
+            "customer",
+            "market",
+            "person"
+          ],
+          "title": "Kind",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "id"
+      ],
+      "title": "RoleReference",
+      "type": "object"
+    },
+    "SiteDefinition": {
+      "additionalProperties": false,
+      "description": "A production, warehouse, or office location.",
+      "properties": {
+        "aliases": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Aliases",
+          "type": "array"
+        },
+        "description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Description"
+        },
+        "external": {
+          "default": false,
+          "title": "External",
+          "type": "boolean"
+        },
+        "name": {
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "operated_by": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Operated By"
+        },
+        "site_type": {
+          "enum": [
+            "office",
+            "production",
+            "warehouse",
+            "production_and_warehouse",
+            "general_location"
+          ],
+          "title": "Site Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "site_type"
+      ],
+      "title": "SiteDefinition",
+      "type": "object"
+    },
+    "SourceDefinition": {
+      "additionalProperties": false,
+      "description": "Evidence metadata stored once and referenced by any number of facts.",
+      "properties": {
+        "authority": {
+          "enum": [
+            "primary",
+            "supporting",
+            "customer_specific"
+          ],
+          "title": "Authority",
+          "type": "string"
+        },
+        "captured_on": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Captured On"
+        },
+        "confidentiality": {
+          "default": "internal",
+          "enum": [
+            "public",
+            "internal",
+            "restricted"
+          ],
+          "title": "Confidentiality",
+          "type": "string"
+        },
+        "employee_confirmation": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/EmployeeConfirmation"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "file_hash_sha256": {
+          "anyOf": [
+            {
+              "pattern": "^[a-fA-F0-9]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "File Hash Sha256"
+        },
+        "issued_on": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Issued On"
+        },
+        "issuer": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Issuer"
+        },
+        "kind": {
+          "enum": [
+            "company_record",
+            "filled_questionnaire",
+            "product_specification",
+            "customer_specification",
+            "certificate",
+            "declaration",
+            "process_document",
+            "internal_approval"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "locator": {
+          "minLength": 1,
+          "title": "Locator",
+          "type": "string"
+        },
+        "notes": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Notes"
+        },
+        "revision": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Revision"
+        },
+        "supersedes": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Supersedes",
+          "type": "array"
+        },
+        "title": {
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
+        },
+        "valid_until": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Valid Until"
+        }
+      },
+      "required": [
+        "title",
+        "kind",
+        "authority",
+        "locator"
+      ],
+      "title": "SourceDefinition",
+      "type": "object"
+    },
+    "TopicDefinition": {
+      "additionalProperties": false,
+      "description": "Shared meaning vocabulary; aliases identify a topic, never an answer.",
+      "properties": {
+        "aliases": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Aliases",
+          "type": "array"
+        },
+        "conflicts_with": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Conflicts With",
+          "type": "array"
+        },
+        "label": {
+          "minLength": 1,
+          "title": "Label",
+          "type": "string"
+        },
+        "section": {
+          "anyOf": [
+            {
+              "enum": [
+                "company",
+                "certificates",
+                "quality",
+                "hygiene",
+                "allergens",
+                "product",
+                "operations",
+                "responsibility"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Section"
+        }
+      },
+      "required": [
+        "label"
+      ],
+      "title": "TopicDefinition",
+      "type": "object"
+    }
+  },
+  "$id": "knowledge.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "The complete stable v1 knowledge contract.",
+  "properties": {
+    "$schema": {
+      "title": "$Schema",
+      "type": "string"
+    },
+    "catalog": {
+      "$ref": "#/$defs/Catalog"
+    },
+    "certifications": {
+      "additionalProperties": {
+        "$ref": "#/$defs/CertificationDefinition"
+      },
+      "title": "Certifications",
+      "type": "object"
+    },
+    "employee_assignments": {
+      "additionalProperties": {
+        "$ref": "#/$defs/EmployeeAssignment"
+      },
+      "title": "Employee Assignments",
+      "type": "object"
+    },
+    "facts": {
+      "additionalProperties": {
+        "$ref": "#/$defs/FactDefinition"
+      },
+      "title": "Facts",
+      "type": "object"
+    },
+    "intents": {
+      "additionalProperties": {
+        "$ref": "#/$defs/IntentDefinition"
+      },
+      "title": "Intents",
+      "type": "object"
+    },
+    "metadata": {
+      "$ref": "#/$defs/KnowledgeMetadata"
+    },
+    "profiles": {
+      "additionalProperties": {
+        "$ref": "#/$defs/ContextDefinition"
+      },
+      "title": "Profiles",
+      "type": "object"
+    },
+    "resolution_policy": {
+      "$ref": "#/$defs/ResolutionPolicy"
+    },
+    "schema_version": {
+      "pattern": "^[12]\\.[0-9]+\\.[0-9]+$",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "sources": {
+      "additionalProperties": {
+        "$ref": "#/$defs/SourceDefinition"
+      },
+      "title": "Sources",
+      "type": "object"
+    }
+  },
+  "required": [
+    "$schema",
+    "schema_version",
+    "metadata",
+    "catalog",
+    "profiles",
+    "sources",
+    "facts",
+    "intents",
+    "resolution_policy"
+  ],
+  "title": "Limbua AI Questionnaire Knowledge Base",
+  "type": "object"
+}

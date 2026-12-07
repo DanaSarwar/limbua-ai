@@ -1,0 +1,55 @@
+/* Limbua AI v1.2 design tokens: the teal and slate theme of v0.9–v1.0.
+   Every colour, radius and shadow in the app comes from here, so a theme change is one file. */
+:root {
+  /* Surfaces */
+  --page: #f7fafc;
+  --surface: #ffffff;
+  --surface-muted: #f4f7fa;
+  --surface-sunken: #eef2f6;
+
+  /* Text */
+  --ink: #1e293b;
+  --ink-strong: #172233;
+  --ink-soft: #46566a;
+  --muted: #63748a;
+  --faint: #8a99a8;
+
+  /* Lines */
+  --line: #e1e8ef;
+  --line-strong: #cfd9e3;
+
+  /* Brand action colour */
+  --teal: #0d6b66;
+  --teal-hover: #085852;
+  --teal-soft: #e8f5f3;
+  --teal-softer: #f2faf8;
+  --teal-line: #b7dfd9;
+
+  /* Status: amber = needs a person, red = problem, green = done, blue = information */
+  --amber: #a95b0b;
+  --amber-dot: #d98a12;
+  --amber-soft: #fff4dc;
+  --amber-line: #f2d597;
+  --red: #a63a3a;
+  --red-soft: #fdf0f0;
+  --red-line: #efc0c0;
+  --green: #1f7a52;
+  --green-soft: #e9f7ef;
+  --blue: #275bbb;
+  --blue-soft: #ebf2ff;
+  --focus: #2d6df6;
+
+  /* Shape */
+  --radius-sm: 6px;
+  --radius: 10px;
+  --radius-lg: 14px;
+  --shadow-sm: 0 1px 2px #1e293b0d;
+  --shadow: 0 4px 16px #1e293b0f;
+  --shadow-lg: 0 18px 50px #1e293b29;
+
+  /* Layout */
+  --sidebar: 236px;
+  --sidebar-collapsed: 64px;
+  /* Wide enough that big screens are not mostly empty margin; long text keeps its own narrower limits. */
+  --content-max: 1480px;
+}

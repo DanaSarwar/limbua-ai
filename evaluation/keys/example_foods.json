@@ -1,0 +1,346 @@
+{
+ "schema_version": 1,
+ "form": "example_foods",
+ "blank_file": "examples/Example_Foods_Lieferantenfragebogen_Blank.xlsx",
+ "reference_file": "examples/Example_Foods_Lieferantenfragebogen_Filled.xlsx",
+ "reference_date": "2026-12-03",
+ "status": "generated",
+ "held_out": true,
+ "notes": "Generated from the demo Knowledge by scripts/demo_company/forms.py: the filled version holds what the application should answer. Blank rows in it are deliberate: Knowledge supports no answer there (see form_specs.py).",
+ "answers": [
+  {
+   "slot": "s0.r3.c1",
+   "question": "Name des Unternehmens",
+   "expect": "Wolkenbohne GmbH",
+   "type": "text",
+   "facts": [
+    "entity.germany_gmbh.organization.legal_name"
+   ]
+  },
+  {
+   "slot": "s0.r4.c1",
+   "question": "Anschrift",
+   "expect": "Musterstraße 1, 12345 Musterstadt, Deutschland",
+   "type": "text",
+   "facts": [
+    "entity.germany_gmbh.organization.address.full"
+   ]
+  },
+  {
+   "slot": "s0.r5.c1",
+   "question": "Allgemeine E-Mail",
+   "expect": "info@wolkenbohne.example",
+   "type": "text",
+   "facts": [
+    "entity.germany_gmbh.organization.email.general"
+   ]
+  },
+  {
+   "slot": "s0.r6.c1",
+   "question": "E-Mail für Rechnungen",
+   "expect": "invoices@wolkenbohne.example",
+   "type": "text",
+   "facts": [
+    "entity.germany_gmbh.organization.invoicing.recipient_email"
+   ]
+  },
+  {
+   "slot": "s0.r12.c1",
+   "question": "Währung",
+   "expect": "EUR",
+   "type": "text",
+   "facts": [
+    "entity.germany_gmbh.commercial.payment.currency"
+   ]
+  },
+  {
+   "slot": "s0.r13.c1",
+   "question": "Zahlungsziel",
+   "expect": "30 Tage netto",
+   "type": "text",
+   "facts": [
+    "entity.germany_gmbh.commercial.payment.terms"
+   ]
+  },
+  {
+   "slot": "s0.r14.c1",
+   "question": "Incoterm",
+   "expect": "DAP",
+   "type": "text",
+   "facts": [
+    "entity.germany_gmbh.commercial.shipment.incoterm"
+   ]
+  },
+  {
+   "slot": "s0.r17.c1",
+   "question": "Artikel",
+   "expect": "Green Coffee Brazil Natural",
+   "type": "text",
+   "facts": [
+    "product.brazil_natural.product.name"
+   ]
+  },
+  {
+   "slot": "s0.r18.c1",
+   "question": "Ursprung",
+   "expect": "Brasilien",
+   "type": "text",
+   "facts": [
+    "product.brazil_natural.product.origin.country"
+   ]
+  },
+  {
+   "slot": "s0.r19.c1",
+   "question": "Aufbereitung",
+   "expect": "Natural: in der Kirsche getrocknet, geschält, sortiert und verpackt",
+   "type": "text",
+   "facts": [
+    "product.brazil_natural.product.process.method"
+   ]
+  },
+  {
+   "slot": "s0.r20.c1",
+   "question": "Haltbarkeit",
+   "expect": "12 Monate",
+   "type": "text",
+   "facts": [
+    "entity.peru_sac.quality.retained_samples.retention",
+    "product.brazil_natural.product.shelf_life.from_production"
+   ]
+  },
+  {
+   "slot": "s0.r27.c1",
+   "question": "Abholadresse",
+   "expect": "Musterlager, Lagerweg 2, 12345 Musterstadt, Deutschland",
+   "type": "text",
+   "facts": [
+    "site.musterlager.logistics.collection_address"
+   ]
+  },
+  {
+   "slot": "s0.r28.c1",
+   "question": "Abholzeiten",
+   "expect": "Montag bis Freitag, 8:00 bis 15:00 Uhr",
+   "type": "text",
+   "facts": [
+    "site.musterlager.logistics.collection_hours"
+   ]
+  },
+  {
+   "slot": "s0.r29.c1",
+   "question": "Palettentyp",
+   "expect": "Europaletten",
+   "type": "text",
+   "facts": [
+    "site.musterlager.logistics.pallet_type"
+   ]
+  },
+  {
+   "slot": "s0.r30.c1",
+   "question": "Maximale Palettenhöhe",
+   "expect": "180 cm",
+   "type": "text",
+   "facts": [
+    "site.musterlager.logistics.maximum_pallet_height"
+   ]
+  },
+  {
+   "slot": "s0.r34.c1",
+   "question": "Name",
+   "expect": "Lena Beispiel",
+   "type": "text",
+   "facts": [
+    "person.lena_beispiel.person.name"
+   ]
+  },
+  {
+   "slot": "s0.r35.c1",
+   "question": "Datum",
+   "expect": "03.12.2026",
+   "type": "completion_date",
+   "facts": []
+  }
+ ],
+ "choices": [
+  {
+   "group": "s0.r7",
+   "question": "Tätigkeit | Import",
+   "options": {
+    "s0.r7.c1.checkbox.0": "Import"
+   },
+   "expect": [
+    "s0.r7.c1.checkbox.0"
+   ]
+  },
+  {
+   "group": "s0.r8",
+   "question": "Handel",
+   "options": {
+    "s0.r8.c1.checkbox.0": "Handel"
+   },
+   "expect": [
+    "s0.r8.c1.checkbox.0"
+   ]
+  },
+  {
+   "group": "s0.r9",
+   "question": "Herstellung",
+   "options": {
+    "s0.r9.c1.checkbox.0": "Herstellung"
+   },
+   "expect": []
+  },
+  {
+   "group": "s0.r22",
+   "question": "Bio-zertifiziert | Ja | Nein",
+   "options": {
+    "s0.r22.c2.checkbox.0": "Yes",
+    "s0.r22.c4.checkbox.0": "No"
+   },
+   "expect": [
+    "s0.r22.c4.checkbox.0"
+   ]
+  },
+  {
+   "group": "s0.r23",
+   "question": "Gentechnikfrei | Ja | Nein",
+   "options": {
+    "s0.r23.c2.checkbox.0": "Yes",
+    "s0.r23.c4.checkbox.0": "No"
+   },
+   "expect": [
+    "s0.r23.c2.checkbox.0"
+   ]
+  },
+  {
+   "group": "s0.r24",
+   "question": "Milch auf derselben Linie | Ja | Nein",
+   "options": {
+    "s0.r24.c2.checkbox.0": "Yes",
+    "s0.r24.c4.checkbox.0": "No"
+   },
+   "expect": []
+  },
+  {
+   "group": "s0.r31",
+   "question": "Palettentausch | Ja | Nein",
+   "options": {
+    "s0.r31.c2.checkbox.0": "Yes",
+    "s0.r31.c4.checkbox.0": "No"
+   },
+   "expect": [
+    "s0.r31.c2.checkbox.0"
+   ]
+  }
+ ],
+ "manual": [
+  {
+   "slot": "s0.r36.c1",
+   "question": "Unterschrift"
+  },
+  {
+   "slot": "s0.r36.c2",
+   "question": "Unterschrift"
+  },
+  {
+   "slot": "s0.r36.c3",
+   "question": "Unterschrift"
+  },
+  {
+   "slot": "s0.r36.c4",
+   "question": "Unterschrift"
+  }
+ ],
+ "blank": [
+  "s0.r0.c1",
+  "s0.r0.c2",
+  "s0.r0.c3",
+  "s0.r0.c4",
+  "s0.r2.c1",
+  "s0.r2.c2",
+  "s0.r2.c3",
+  "s0.r2.c4",
+  "s0.r3.c2",
+  "s0.r3.c3",
+  "s0.r3.c4",
+  "s0.r4.c2",
+  "s0.r4.c3",
+  "s0.r4.c4",
+  "s0.r5.c2",
+  "s0.r5.c3",
+  "s0.r5.c4",
+  "s0.r6.c2",
+  "s0.r6.c3",
+  "s0.r6.c4",
+  "s0.r7.c3",
+  "s0.r7.c4",
+  "s0.r8.c0",
+  "s0.r8.c3",
+  "s0.r8.c4",
+  "s0.r9.c0",
+  "s0.r9.c3",
+  "s0.r9.c4",
+  "s0.r11.c1",
+  "s0.r11.c2",
+  "s0.r11.c3",
+  "s0.r11.c4",
+  "s0.r12.c2",
+  "s0.r12.c3",
+  "s0.r12.c4",
+  "s0.r13.c2",
+  "s0.r13.c3",
+  "s0.r13.c4",
+  "s0.r14.c2",
+  "s0.r14.c3",
+  "s0.r14.c4",
+  "s0.r16.c1",
+  "s0.r16.c2",
+  "s0.r16.c3",
+  "s0.r16.c4",
+  "s0.r17.c2",
+  "s0.r17.c3",
+  "s0.r17.c4",
+  "s0.r18.c2",
+  "s0.r18.c3",
+  "s0.r18.c4",
+  "s0.r19.c2",
+  "s0.r19.c3",
+  "s0.r19.c4",
+  "s0.r20.c2",
+  "s0.r20.c3",
+  "s0.r20.c4",
+  "s0.r21.c1",
+  "s0.r21.c2",
+  "s0.r21.c3",
+  "s0.r21.c4",
+  "s0.r26.c1",
+  "s0.r26.c2",
+  "s0.r26.c3",
+  "s0.r26.c4",
+  "s0.r27.c2",
+  "s0.r27.c3",
+  "s0.r27.c4",
+  "s0.r28.c2",
+  "s0.r28.c3",
+  "s0.r28.c4",
+  "s0.r29.c2",
+  "s0.r29.c3",
+  "s0.r29.c4",
+  "s0.r30.c2",
+  "s0.r30.c3",
+  "s0.r30.c4",
+  "s0.r33.c1",
+  "s0.r33.c2",
+  "s0.r33.c3",
+  "s0.r33.c4",
+  "s0.r34.c2",
+  "s0.r34.c3",
+  "s0.r34.c4",
+  "s0.r35.c2",
+  "s0.r35.c3",
+  "s0.r35.c4"
+ ],
+ "todo": [],
+ "signer": "lena_beispiel",
+ "product": "brazil_natural"
+}

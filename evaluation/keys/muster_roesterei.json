@@ -1,0 +1,419 @@
+{
+ "schema_version": 1,
+ "form": "muster_roesterei",
+ "blank_file": "examples/Muster_Roesterei_Lieferantenselbstauskunft_Blank.docx",
+ "reference_file": "examples/Muster_Roesterei_Lieferantenselbstauskunft_Filled.docx",
+ "reference_date": "2026-12-03",
+ "status": "generated",
+ "held_out": false,
+ "notes": "Generated from the demo Knowledge by scripts/demo_company/forms.py: the filled version holds what the application should answer. Blank rows in it are deliberate: Knowledge supports no answer there (see form_specs.py).",
+ "answers": [
+  {
+   "slot": "t0.r0.c1",
+   "question": "Firmenname / Company name",
+   "expect": "Wolkenbohne GmbH",
+   "type": "text",
+   "facts": [
+    "entity.germany_gmbh.organization.legal_name"
+   ]
+  },
+  {
+   "slot": "t0.r1.c1",
+   "question": "Straße und Hausnummer / Street",
+   "expect": "Musterstraße 1",
+   "type": "text",
+   "facts": [
+    "entity.germany_gmbh.organization.address.street"
+   ]
+  },
+  {
+   "slot": "t0.r2.c1",
+   "question": "Postleitzahl / Postal code",
+   "expect": "12345",
+   "type": "text",
+   "facts": [
+    "entity.germany_gmbh.organization.address.postal_code"
+   ]
+  },
+  {
+   "slot": "t0.r3.c1",
+   "question": "Ort / City",
+   "expect": "Musterstadt",
+   "type": "text",
+   "facts": [
+    "entity.germany_gmbh.organization.address.city",
+    "entity.germany_gmbh.questionnaire.completion.place"
+   ]
+  },
+  {
+   "slot": "t0.r4.c1",
+   "question": "Land / Country",
+   "expect": "Deutschland",
+   "type": "text",
+   "facts": [
+    "entity.germany_gmbh.organization.address.country"
+   ]
+  },
+  {
+   "slot": "t0.r5.c1",
+   "question": "Telefon / Phone",
+   "expect": "+49 30 23125 100",
+   "type": "text",
+   "facts": [
+    "entity.germany_gmbh.organization.phone"
+   ]
+  },
+  {
+   "slot": "t0.r6.c1",
+   "question": "E-Mail",
+   "expect": "info@wolkenbohne.example",
+   "type": "text",
+   "facts": [
+    "entity.germany_gmbh.organization.email.general"
+   ]
+  },
+  {
+   "slot": "t0.r7.c1",
+   "question": "Internetseite / Website",
+   "expect": "www.wolkenbohne.example",
+   "type": "text",
+   "facts": [
+    "entity.germany_gmbh.organization.website",
+    "entity.usa_llc.organization.website"
+   ]
+  },
+  {
+   "slot": "t0.r8.c1",
+   "question": "USt-IdNr. / VAT number",
+   "expect": "DE000000000",
+   "type": "text",
+   "facts": [
+    "entity.germany_gmbh.organization.tax.vat_id"
+   ]
+  },
+  {
+   "slot": "t0.r9.c1",
+   "question": "Handelsregister / Trade register",
+   "expect": "HRB 00000, Amtsgericht Musterstadt",
+   "type": "text",
+   "facts": [
+    "entity.germany_gmbh.organization.registration.number",
+    "entity.usa_llc.organization.address.postal_code"
+   ]
+  },
+  {
+   "slot": "t0.r10.c1",
+   "question": "Geschäftsführung / Managing director",
+   "expect": "Erika Mustermann",
+   "type": "text",
+   "facts": [
+    "entity.germany_gmbh.organization.legal_representative",
+    "person.erika_mustermann.person.name"
+   ]
+  },
+  {
+   "slot": "t1.r1.c1",
+   "question": "Qualität / Quality",
+   "expect": "Max Mustermann",
+   "type": "text",
+   "facts": [
+    "person.max_mustermann.person.name"
+   ]
+  },
+  {
+   "slot": "t1.r1.c2",
+   "question": "Qualität / Quality",
+   "expect": "+49 30 23125 102",
+   "type": "text",
+   "facts": [
+    "person.max_mustermann.person.phone"
+   ]
+  },
+  {
+   "slot": "t1.r1.c3",
+   "question": "Qualität / Quality",
+   "expect": "max.mustermann@wolkenbohne.example",
+   "type": "text",
+   "facts": [
+    "person.max_mustermann.person.email"
+   ]
+  },
+  {
+   "slot": "t1.r2.c1",
+   "question": "Vertrieb / Sales",
+   "expect": "Lena Beispiel",
+   "type": "text",
+   "facts": [
+    "person.lena_beispiel.person.name"
+   ]
+  },
+  {
+   "slot": "t1.r2.c2",
+   "question": "Vertrieb / Sales",
+   "expect": "+49 30 23125 103",
+   "type": "text",
+   "facts": [
+    "person.lena_beispiel.person.phone"
+   ]
+  },
+  {
+   "slot": "t1.r2.c3",
+   "question": "Vertrieb / Sales",
+   "expect": "lena.beispiel@wolkenbohne.example",
+   "type": "text",
+   "facts": [
+    "person.lena_beispiel.person.email"
+   ]
+  },
+  {
+   "slot": "t1.r3.c1",
+   "question": "Notfall 24 h / Emergency 24 h",
+   "expect": "Max Mustermann",
+   "type": "text",
+   "facts": [
+    "person.max_mustermann.person.name"
+   ]
+  },
+  {
+   "slot": "t1.r3.c2",
+   "question": "Notfall 24 h / Emergency 24 h",
+   "expect": "+49 30 23125 102",
+   "type": "text",
+   "facts": [
+    "person.max_mustermann.person.phone"
+   ]
+  },
+  {
+   "slot": "t1.r3.c3",
+   "question": "Notfall 24 h / Emergency 24 h",
+   "expect": "max.mustermann@wolkenbohne.example",
+   "type": "text",
+   "facts": [
+    "person.max_mustermann.person.email"
+   ]
+  },
+  {
+   "slot": "t1.r4.c1",
+   "question": "Notfall Vertretung / Emergency deputy",
+   "expect": "Jonas Beispiel",
+   "type": "text",
+   "facts": [
+    "person.jonas_beispiel.person.name"
+   ]
+  },
+  {
+   "slot": "t1.r4.c2",
+   "question": "Notfall Vertretung / Emergency deputy",
+   "expect": "+49 30 23125 104",
+   "type": "text",
+   "facts": [
+    "person.jonas_beispiel.person.phone"
+   ]
+  },
+  {
+   "slot": "t1.r4.c3",
+   "question": "Notfall Vertretung / Emergency deputy",
+   "expect": "jonas.beispiel@wolkenbohne.example",
+   "type": "text",
+   "facts": [
+    "person.jonas_beispiel.person.email"
+   ]
+  },
+  {
+   "slot": "t3.r2.c1",
+   "question": "Wie oft wird die Rückverfolgbarkeit getestet? / How often is traceability tested?",
+   "expect": "Zweimal jährlich",
+   "type": "text",
+   "facts": [
+    "entity.colombia_sas.food_safety.training.frequency",
+    "entity.colombia_sas.traceability.test.frequency"
+   ]
+  },
+  {
+   "slot": "t3.r5.c1",
+   "question": "Schädlingsbekämpfung durch / Pest control by",
+   "expect": "Control Ejemplo",
+   "type": "text",
+   "facts": [
+    "entity.colombia_sas.hygiene.pest_control.provider"
+   ]
+  },
+  {
+   "slot": "t5.r0.c1",
+   "question": "Ort / Place",
+   "expect": "Musterstadt",
+   "type": "text",
+   "facts": [
+    "entity.germany_gmbh.organization.address.city",
+    "entity.germany_gmbh.questionnaire.completion.place"
+   ]
+  },
+  {
+   "slot": "t5.r1.c1",
+   "question": "Datum / Date",
+   "expect": "03.12.2026",
+   "type": "completion_date",
+   "facts": []
+  },
+  {
+   "slot": "t5.r2.c1",
+   "question": "Name",
+   "expect": "Erika Mustermann",
+   "type": "text",
+   "facts": [
+    "entity.germany_gmbh.organization.legal_representative",
+    "person.erika_mustermann.person.name"
+   ]
+  },
+  {
+   "slot": "t5.r3.c1",
+   "question": "Funktion / Position",
+   "expect": "Geschäftsführerin",
+   "type": "text",
+   "facts": [
+    "person.erika_mustermann.person.function"
+   ]
+  }
+ ],
+ "choices": [
+  {
+   "group": "t2.r0",
+   "question": "IFS Food | Ja / Yes Nein / No",
+   "options": {
+    "t2.r0.c1.native_checkbox.0": "Yes",
+    "t2.r0.c1.native_checkbox.1": "No"
+   },
+   "expect": [
+    "t2.r0.c1.native_checkbox.0"
+   ]
+  },
+  {
+   "group": "t2.r1",
+   "question": "BRCGS | Ja / Yes Nein / No",
+   "options": {
+    "t2.r1.c1.native_checkbox.0": "Yes",
+    "t2.r1.c1.native_checkbox.1": "No"
+   },
+   "expect": []
+  },
+  {
+   "group": "t2.r2",
+   "question": "EU-Bio / EU organic | Ja / Yes Nein / No",
+   "options": {
+    "t2.r2.c1.native_checkbox.0": "Yes",
+    "t2.r2.c1.native_checkbox.1": "No"
+   },
+   "expect": [
+    "t2.r2.c1.native_checkbox.0"
+   ]
+  },
+  {
+   "group": "t2.r3",
+   "question": "Naturland | Ja / Yes Nein / No",
+   "options": {
+    "t2.r3.c1.native_checkbox.0": "Yes",
+    "t2.r3.c1.native_checkbox.1": "No"
+   },
+   "expect": []
+  },
+  {
+   "group": "t2.r4",
+   "question": "Fair for Life | Ja / Yes Nein / No",
+   "options": {
+    "t2.r4.c1.native_checkbox.0": "Yes",
+    "t2.r4.c1.native_checkbox.1": "No"
+   },
+   "expect": [
+    "t2.r4.c1.native_checkbox.0"
+   ]
+  },
+  {
+   "group": "t2.r5",
+   "question": "ISO 9001 | Ja / Yes Nein / No",
+   "options": {
+    "t2.r5.c1.native_checkbox.0": "Yes",
+    "t2.r5.c1.native_checkbox.1": "No"
+   },
+   "expect": [
+    "t2.r5.c1.native_checkbox.1"
+   ]
+  },
+  {
+   "group": "t3.r0",
+   "question": "HACCP-System eingeführt? / HACCP system in place? | Ja / Yes Nein / No",
+   "options": {
+    "t3.r0.c1.native_checkbox.0": "Yes",
+    "t3.r0.c1.native_checkbox.1": "No"
+   },
+   "expect": [
+    "t3.r0.c1.native_checkbox.0"
+   ]
+  },
+  {
+   "group": "t3.r1",
+   "question": "Rückverfolgbarkeit gewährleistet? / Traceability in place? | Ja / Yes Nein / No",
+   "options": {
+    "t3.r1.c1.native_checkbox.0": "Yes",
+    "t3.r1.c1.native_checkbox.1": "No"
+   },
+   "expect": [
+    "t3.r1.c1.native_checkbox.0"
+   ]
+  },
+  {
+   "group": "t3.r3",
+   "question": "Werden gentechnisch veränderte Produkte verarbeitet? / Are GM products handled? | Ja / Yes Nein / No",
+   "options": {
+    "t3.r3.c1.native_checkbox.0": "Yes",
+    "t3.r3.c1.native_checkbox.1": "No"
+   },
+   "expect": [
+    "t3.r3.c1.native_checkbox.1"
+   ]
+  },
+  {
+   "group": "t3.r4",
+   "question": "Gibt es eine Glas- und Hartplastikregelung? / Glass and hard plastic policy? | Ja / Yes Nein / No",
+   "options": {
+    "t3.r4.c1.native_checkbox.0": "Yes",
+    "t3.r4.c1.native_checkbox.1": "No"
+   },
+   "expect": [
+    "t3.r4.c1.native_checkbox.0"
+   ]
+  },
+  {
+   "group": "t3.r6",
+   "question": "Gab es Rückrufe? / Any recalls? | Ja / Yes Nein / No",
+   "options": {
+    "t3.r6.c1.native_checkbox.0": "Yes",
+    "t3.r6.c1.native_checkbox.1": "No"
+   },
+   "expect": [
+    "t3.r6.c1.native_checkbox.1"
+   ]
+  }
+ ],
+ "manual": [
+  {
+   "slot": "t4.r0.c1",
+   "question": "Bank"
+  },
+  {
+   "slot": "t4.r1.c1",
+   "question": "IBAN"
+  },
+  {
+   "slot": "t4.r2.c1",
+   "question": "BIC"
+  },
+  {
+   "slot": "t5.r4.c1",
+   "question": "Unterschrift und Stempel / Signature and stamp"
+  }
+ ],
+ "blank": [],
+ "todo": [],
+ "signer": "erika_mustermann",
+ "product": "none"
+}

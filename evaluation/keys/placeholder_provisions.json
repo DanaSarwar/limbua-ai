@@ -1,0 +1,256 @@
+{
+ "schema_version": 1,
+ "form": "placeholder_provisions",
+ "blank_file": "examples/Placeholder_Provisions_Responsible_Sourcing_Blank.xlsx",
+ "reference_file": "examples/Placeholder_Provisions_Responsible_Sourcing_Filled.xlsx",
+ "reference_date": "2026-12-03",
+ "status": "generated",
+ "held_out": true,
+ "notes": "Generated from the demo Knowledge by scripts/demo_company/forms.py: the filled version holds what the application should answer. Blank rows in it are deliberate: Knowledge supports no answer there (see form_specs.py).",
+ "answers": [
+  {
+   "slot": "s0.r3.c1",
+   "question": "Supplier name",
+   "expect": "Wolkenbohne GmbH",
+   "type": "text",
+   "facts": [
+    "entity.germany_gmbh.organization.legal_name"
+   ]
+  },
+  {
+   "slot": "s0.r4.c1",
+   "question": "VAT number",
+   "expect": "DE000000000",
+   "type": "text",
+   "facts": [
+    "entity.germany_gmbh.organization.tax.vat_id"
+   ]
+  },
+  {
+   "slot": "s0.r5.c1",
+   "question": "EORI number",
+   "expect": "DE0000000",
+   "type": "text",
+   "facts": [
+    "entity.germany_gmbh.organization.customs.eori_number"
+   ]
+  },
+  {
+   "slot": "s0.r6.c1",
+   "question": "Main business activity",
+   "expect": "Importer and trader of green coffee",
+   "type": "text",
+   "facts": [
+    "entity.germany_gmbh.organization.business_role"
+   ]
+  },
+  {
+   "slot": "s0.r7.c1",
+   "question": "Number of smallholder farmers",
+   "expect": "420 farmers",
+   "type": "text",
+   "facts": [
+    "entity.colombia_sas.organization.smallholder_farmers"
+   ]
+  },
+  {
+   "slot": "s0.r11.c1",
+   "question": "Is there a code of conduct?",
+   "expect": "Yes",
+   "type": "text",
+   "facts": []
+  },
+  {
+   "slot": "s0.r12.c1",
+   "question": "Is child labour excluded?",
+   "expect": "Yes",
+   "type": "text",
+   "facts": []
+  },
+  {
+   "slot": "s0.r13.c1",
+   "question": "Are the ILO core labour standards observed?",
+   "expect": "Yes",
+   "type": "text",
+   "facts": []
+  },
+  {
+   "slot": "s0.r14.c1",
+   "question": "Is there an anti-bribery policy?",
+   "expect": "Yes",
+   "type": "text",
+   "facts": []
+  },
+  {
+   "slot": "s0.r15.c1",
+   "question": "Are you a SEDEX member?",
+   "expect": "No",
+   "type": "text",
+   "facts": []
+  },
+  {
+   "slot": "s0.r19.c1",
+   "question": "Is there a documented environmental policy?",
+   "expect": "Yes",
+   "type": "text",
+   "facts": []
+  },
+  {
+   "slot": "s0.r20.c1",
+   "question": "Climate measures",
+   "expect": "Solar dryers and shade trees on the contracted farms",
+   "type": "text",
+   "facts": [
+    "entity.colombia_sas.environment.climate.initiatives_description",
+    "entity.peru_sac.environment.climate.initiatives_description"
+   ]
+  },
+  {
+   "slot": "s0.r21.c1",
+   "question": "Has a due diligence statement under the EUDR been made?",
+   "expect": "Yes",
+   "type": "text",
+   "facts": []
+  },
+  {
+   "slot": "s0.r22.c1",
+   "question": "Is the coffee deforestation-free?",
+   "expect": "Yes",
+   "type": "text",
+   "facts": []
+  },
+  {
+   "slot": "s0.r25.c1",
+   "question": "Product name",
+   "expect": "Organic Green Coffee Colombia",
+   "type": "text",
+   "facts": [
+    "entity.usa_llc.organization.product_portfolio",
+    "product.organic_colombia.product.name"
+   ]
+  },
+  {
+   "slot": "s0.r26.c1",
+   "question": "Region of origin",
+   "expect": "Huila and Nariño",
+   "type": "text",
+   "facts": [
+    "product.organic_colombia.product.origin.region"
+   ]
+  },
+  {
+   "slot": "s0.r27.c1",
+   "question": "Growing altitude",
+   "expect": "1,500 to 1,900 m",
+   "type": "text",
+   "facts": [
+    "product.organic_colombia.product.growing_altitude"
+   ]
+  },
+  {
+   "slot": "s0.r28.c1",
+   "question": "Taste profile",
+   "expect": "Caramel, red apple, mild acidity",
+   "type": "text",
+   "facts": [
+    "product.organic_colombia.product.sensory.taste"
+   ]
+  },
+  {
+   "slot": "s0.r29.c1",
+   "question": "Water activity",
+   "expect": "0.50 - 0.60 aw",
+   "type": "text",
+   "facts": [
+    "product.organic_colombia.product.physical.water_activity",
+    "product.organic_peru.product.physical.water_activity"
+   ]
+  },
+  {
+   "slot": "s0.r30.c1",
+   "question": "Heavy metal limits",
+   "expect": "Lead: max. 0.1 mg/kg; cadmium: max. 0.05 mg/kg (internal limits)",
+   "type": "text",
+   "facts": [
+    "product.organic_colombia.product.contaminants.heavy_metal_limits",
+    "product.organic_peru.product.contaminants.heavy_metal_limits"
+   ]
+  },
+  {
+   "slot": "s0.r31.c1",
+   "question": "Remaining shelf life on delivery",
+   "expect": "9 months",
+   "type": "text",
+   "facts": [
+    "product.organic_colombia.product.shelf_life.minimum_remaining",
+    "product.organic_peru.product.shelf_life.minimum_remaining"
+   ]
+  },
+  {
+   "slot": "s0.r32.c1",
+   "question": "Is the product suitable for vegans?",
+   "expect": "Yes",
+   "type": "text",
+   "facts": []
+  },
+  {
+   "slot": "s0.r36.c1",
+   "question": "Do you hold product liability insurance?",
+   "expect": "Yes",
+   "type": "text",
+   "facts": []
+  },
+  {
+   "slot": "s0.r37.c1",
+   "question": "Coverage limit",
+   "expect": "EUR 4,000,000",
+   "type": "text",
+   "facts": [
+    "entity.germany_gmbh.insurance.product_liability.coverage_limit"
+   ]
+  },
+  {
+   "slot": "s0.r40.c1",
+   "question": "Name",
+   "expect": "Erika Mustermann",
+   "type": "text",
+   "facts": [
+    "entity.germany_gmbh.organization.legal_representative",
+    "person.erika_mustermann.person.name"
+   ]
+  },
+  {
+   "slot": "s0.r41.c1",
+   "question": "E-mail",
+   "expect": "erika.mustermann@wolkenbohne.example",
+   "type": "text",
+   "facts": [
+    "person.erika_mustermann.person.email"
+   ]
+  },
+  {
+   "slot": "s0.r42.c1",
+   "question": "Date",
+   "expect": "03.12.2026",
+   "type": "completion_date",
+   "facts": []
+  }
+ ],
+ "choices": [],
+ "manual": [],
+ "blank": [
+  "s0.r0.c1",
+  "s0.r2.c1",
+  "s0.r8.c1",
+  "s0.r10.c1",
+  "s0.r16.c1",
+  "s0.r18.c1",
+  "s0.r24.c1",
+  "s0.r33.c1",
+  "s0.r35.c1",
+  "s0.r39.c1"
+ ],
+ "todo": [],
+ "signer": "erika_mustermann",
+ "product": "organic_colombia"
+}

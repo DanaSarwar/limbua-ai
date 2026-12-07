@@ -1,0 +1,386 @@
+{
+ "schema_version": 1,
+ "form": "fiktiv_feinkost",
+ "blank_file": "examples/Fiktiv_Feinkost_Lebensmittelsicherheit_Blank.docx",
+ "reference_file": "examples/Fiktiv_Feinkost_Lebensmittelsicherheit_Filled.docx",
+ "reference_date": "2026-12-03",
+ "status": "generated",
+ "held_out": true,
+ "notes": "Generated from the demo Knowledge by scripts/demo_company/forms.py: the filled version holds what the application should answer. Blank rows in it are deliberate: Knowledge supports no answer there (see form_specs.py).",
+ "answers": [
+  {
+   "slot": "t0.r0.c1",
+   "question": "Name des Lieferanten / Supplier name",
+   "expect": "Wolkenbohne GmbH",
+   "type": "text",
+   "facts": [
+    "entity.germany_gmbh.organization.legal_name"
+   ]
+  },
+  {
+   "slot": "t0.r1.c1",
+   "question": "Anschrift / Address",
+   "expect": "Musterstraße 1, 12345 Musterstadt, Deutschland",
+   "type": "text",
+   "facts": [
+    "entity.germany_gmbh.organization.address.full"
+   ]
+  },
+  {
+   "slot": "t0.r2.c1",
+   "question": "Hersteller / Producer",
+   "expect": "Wolkenbohne Colombia S.A.S.",
+   "type": "text",
+   "facts": [
+    "entity.colombia_sas.organization.legal_name"
+   ]
+  },
+  {
+   "slot": "t0.r3.c1",
+   "question": "Anschrift des Herstellers / Producer address",
+   "expect": "Calle Ejemplo 10, Huila, Kolumbien",
+   "type": "text",
+   "facts": [
+    "entity.colombia_sas.organization.address.full",
+    "site.huila_mill.facility.address.full"
+   ]
+  },
+  {
+   "slot": "t0.r4.c1",
+   "question": "Anzahl Mitarbeiter / Number of employees",
+   "expect": "64 Mitarbeitende",
+   "type": "text",
+   "facts": [
+    "entity.colombia_sas.organization.employee_count"
+   ]
+  },
+  {
+   "slot": "t1.r1.c1",
+   "question": "Qualitätssicherung / Quality assurance",
+   "expect": "Max Mustermann",
+   "type": "text",
+   "facts": [
+    "person.max_mustermann.person.name"
+   ]
+  },
+  {
+   "slot": "t1.r1.c2",
+   "question": "Qualitätssicherung / Quality assurance",
+   "expect": "+49 30 23125 102",
+   "type": "text",
+   "facts": [
+    "person.max_mustermann.person.phone"
+   ]
+  },
+  {
+   "slot": "t1.r1.c3",
+   "question": "Qualitätssicherung / Quality assurance",
+   "expect": "max.mustermann@wolkenbohne.example",
+   "type": "text",
+   "facts": [
+    "person.max_mustermann.person.email"
+   ]
+  },
+  {
+   "slot": "t1.r2.c1",
+   "question": "Produktion / Production",
+   "expect": "Carlos Ejemplo",
+   "type": "text",
+   "facts": [
+    "person.carlos_ejemplo.person.name"
+   ]
+  },
+  {
+   "slot": "t1.r2.c2",
+   "question": "Produktion / Production",
+   "expect": "+57 000 000 0001",
+   "type": "text",
+   "facts": [
+    "person.carlos_ejemplo.person.phone",
+    "person.rosa_modelo.person.phone"
+   ]
+  },
+  {
+   "slot": "t1.r2.c3",
+   "question": "Produktion / Production",
+   "expect": "carlos.ejemplo@wolkenbohne.example",
+   "type": "text",
+   "facts": [
+    "person.carlos_ejemplo.person.email"
+   ]
+  },
+  {
+   "slot": "t1.r3.c1",
+   "question": "Notfall / Emergency",
+   "expect": "Max Mustermann",
+   "type": "text",
+   "facts": [
+    "person.max_mustermann.person.name"
+   ]
+  },
+  {
+   "slot": "t1.r3.c2",
+   "question": "Notfall / Emergency",
+   "expect": "+49 30 23125 102",
+   "type": "text",
+   "facts": [
+    "person.max_mustermann.person.phone"
+   ]
+  },
+  {
+   "slot": "t1.r3.c3",
+   "question": "Notfall / Emergency",
+   "expect": "max.mustermann@wolkenbohne.example",
+   "type": "text",
+   "facts": [
+    "person.max_mustermann.person.email"
+   ]
+  },
+  {
+   "slot": "t2.r5.c1",
+   "question": "Zertifizierungsstelle IFS / IFS certification body",
+   "expect": "Muster Cert (fictional)",
+   "type": "text",
+   "facts": [
+    "certification.eu_organic.entity.germany_gmbh.issuer",
+    "certification.eu_organic.entity.colombia_sas.issuer",
+    "certification.eu_organic.entity.peru_sac.issuer",
+    "certification.usda_nop.entity.colombia_sas.issuer",
+    "certification.fair_for_life.entity.colombia_sas.issuer"
+   ]
+  },
+  {
+   "slot": "t3.r1.c1",
+   "question": "Kritische Kontrollpunkte / Critical control points",
+   "expect": "CCP 1: Metalldetektion des verpackten Kaffees",
+   "type": "text",
+   "facts": [
+    "entity.colombia_sas.food_safety.haccp.oprp_ccp_steps",
+    "entity.peru_sac.food_safety.haccp.oprp_ccp_steps"
+   ]
+  },
+  {
+   "slot": "t3.r2.c1",
+   "question": "Wie oft wird das HACCP-Konzept überprüft? / How often is HACCP reviewed?",
+   "expect": "Einmal jährlich und nach jeder Prozessänderung",
+   "type": "text",
+   "facts": [
+    "entity.colombia_sas.food_safety.haccp.review_frequency",
+    "entity.peru_sac.food_safety.haccp.review_frequency"
+   ]
+  },
+  {
+   "slot": "t3.r3.c1",
+   "question": "Wie oft werden Mitarbeiter geschult? / How often is staff trained?",
+   "expect": "Zweimal jährlich",
+   "type": "text",
+   "facts": [
+    "entity.colombia_sas.food_safety.training.frequency",
+    "entity.colombia_sas.traceability.test.frequency"
+   ]
+  },
+  {
+   "slot": "t3.r4.c1",
+   "question": "Schutzkleidung / Protective clothing",
+   "expect": "Arbeitskittel, Haarnetz und Sicherheitsschuhe",
+   "type": "text",
+   "facts": [
+    "entity.colombia_sas.hygiene.protective_clothing.description",
+    "entity.peru_sac.hygiene.protective_clothing.description"
+   ]
+  },
+  {
+   "slot": "t3.r5.c1",
+   "question": "Regelung zu Schmuck / Jewellery rule",
+   "expect": "Schmuck ist in der Produktion nicht erlaubt.",
+   "type": "text",
+   "facts": [
+    "entity.colombia_sas.hygiene.jewellery.policy",
+    "entity.peru_sac.hygiene.jewellery.policy"
+   ]
+  },
+  {
+   "slot": "t3.r6.c1",
+   "question": "Schädlingsbekämpfung: Häufigkeit / Pest control: frequency",
+   "expect": "Monatlich",
+   "type": "text",
+   "facts": [
+    "entity.colombia_sas.hygiene.pest_control.frequency"
+   ]
+  },
+  {
+   "slot": "t4.r0.c1",
+   "question": "Maßnahmen gegen Fremdkörper / Foreign body measures",
+   "expect": "Siebe, Steinausleser, Magnete, optische Sortierung und Metalldetektion",
+   "type": "text",
+   "facts": [
+    "entity.colombia_sas.foreign_body.measures.description"
+   ]
+  },
+  {
+   "slot": "t4.r3.c1",
+   "question": "Name des externen Labors / External laboratory",
+   "expect": "Laboratorio Ejemplo",
+   "type": "text",
+   "facts": [
+    "entity.colombia_sas.laboratory.external.name"
+   ]
+  },
+  {
+   "slot": "t5.r0.c1",
+   "question": "Aufbau der Chargennummer / Batch code format",
+   "expect": "CO, Jahr, Mühlenbuchstabe und vierstellige Partienummer, zum Beispiel CO26-H-0001",
+   "type": "text",
+   "facts": [
+    "entity.colombia_sas.traceability.batch_coding.description"
+   ]
+  },
+  {
+   "slot": "t5.r1.c1",
+   "question": "Wie oft wird ein Rückruf geübt? / How often is a recall tested?",
+   "expect": "Einmal jährlich",
+   "type": "text",
+   "facts": [
+    "entity.colombia_sas.quality.qms.review_frequency",
+    "entity.colombia_sas.quality.recall.test_frequency",
+    "entity.colombia_sas.hygiene.rinse_water.analysis_frequency",
+    "entity.peru_sac.quality.qms.review_frequency",
+    "entity.peru_sac.food_safety.training.frequency"
+   ]
+  },
+  {
+   "slot": "t5.r2.c1",
+   "question": "Aufbewahrung von Rückstellmustern / Retained samples kept for",
+   "expect": "18 Monate",
+   "type": "text",
+   "facts": [
+    "entity.colombia_sas.quality.retained_samples.retention",
+    "product.organic_colombia.product.shelf_life.from_production",
+    "product.organic_peru.product.shelf_life.from_production"
+   ]
+  },
+  {
+   "slot": "t6.r0.c1",
+   "question": "Name",
+   "expect": "Max Mustermann",
+   "type": "text",
+   "facts": [
+    "person.max_mustermann.person.name"
+   ]
+  },
+  {
+   "slot": "t6.r1.c1",
+   "question": "Funktion / Position",
+   "expect": "Leiter Qualität",
+   "type": "text",
+   "facts": [
+    "person.max_mustermann.person.function"
+   ]
+  },
+  {
+   "slot": "t6.r2.c1",
+   "question": "Ort, Datum / Place, date",
+   "expect": "Musterstadt, 03.12.2026",
+   "type": "text",
+   "facts": []
+  }
+ ],
+ "choices": [
+  {
+   "group": "t2.r0",
+   "question": "IFS Food | Ja / Yes Nein / No",
+   "options": {
+    "t2.r0.c1.native_checkbox.0": "Yes",
+    "t2.r0.c1.native_checkbox.1": "No"
+   },
+   "expect": [
+    "t2.r0.c1.native_checkbox.0"
+   ]
+  },
+  {
+   "group": "t2.r1",
+   "question": "EU-Bio / EU organic | Ja / Yes Nein / No",
+   "options": {
+    "t2.r1.c1.native_checkbox.0": "Yes",
+    "t2.r1.c1.native_checkbox.1": "No"
+   },
+   "expect": [
+    "t2.r1.c1.native_checkbox.0"
+   ]
+  },
+  {
+   "group": "t2.r2",
+   "question": "Naturland | Ja / Yes Nein / No",
+   "options": {
+    "t2.r2.c1.native_checkbox.0": "Yes",
+    "t2.r2.c1.native_checkbox.1": "No"
+   },
+   "expect": []
+  },
+  {
+   "group": "t2.r3",
+   "question": "Koscher / Kosher | Ja / Yes Nein / No",
+   "options": {
+    "t2.r3.c1.native_checkbox.0": "Yes",
+    "t2.r3.c1.native_checkbox.1": "No"
+   },
+   "expect": []
+  },
+  {
+   "group": "t2.r4",
+   "question": "ISO 9001 | Ja / Yes Nein / No",
+   "options": {
+    "t2.r4.c1.native_checkbox.0": "Yes",
+    "t2.r4.c1.native_checkbox.1": "No"
+   },
+   "expect": [
+    "t2.r4.c1.native_checkbox.1"
+   ]
+  },
+  {
+   "group": "t3.r0",
+   "question": "Ist ein HACCP-Konzept umgesetzt? / Is a HACCP plan in place? | Ja / Yes Nein / No",
+   "options": {
+    "t3.r0.c1.native_checkbox.0": "Yes",
+    "t3.r0.c1.native_checkbox.1": "No"
+   },
+   "expect": [
+    "t3.r0.c1.native_checkbox.0"
+   ]
+  },
+  {
+   "group": "t4.r1",
+   "question": "Werden Metalldetektoren regelmäßig geprüft? / Are metal detectors checked? | Ja / Yes Nein / No",
+   "options": {
+    "t4.r1.c1.native_checkbox.0": "Yes",
+    "t4.r1.c1.native_checkbox.1": "No"
+   },
+   "expect": [
+    "t4.r1.c1.native_checkbox.0"
+   ]
+  },
+  {
+   "group": "t4.r2",
+   "question": "Ist das externe Labor nach ISO 17025 akkreditiert? / Is the external lab ISO 17025 accredited? | Ja / Yes Nein / No",
+   "options": {
+    "t4.r2.c1.native_checkbox.0": "Yes",
+    "t4.r2.c1.native_checkbox.1": "No"
+   },
+   "expect": [
+    "t4.r2.c1.native_checkbox.0"
+   ]
+  }
+ ],
+ "manual": [
+  {
+   "slot": "t6.r3.c1",
+   "question": "Unterschrift / Signature"
+  }
+ ],
+ "blank": [
+  "t4.r4.c1"
+ ],
+ "todo": [],
+ "signer": "max_mustermann",
+ "product": "organic_colombia_supremo"
+}

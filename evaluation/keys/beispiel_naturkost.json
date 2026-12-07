@@ -1,0 +1,430 @@
+{
+ "schema_version": 1,
+ "form": "beispiel_naturkost",
+ "blank_file": "examples/Beispiel_Naturkost_Produktspezifikation_Blank.docx",
+ "reference_file": "examples/Beispiel_Naturkost_Produktspezifikation_Filled.docx",
+ "reference_date": "2026-12-03",
+ "status": "generated",
+ "held_out": false,
+ "notes": "Generated from the demo Knowledge by scripts/demo_company/forms.py: the filled version holds what the application should answer. Blank rows in it are deliberate: Knowledge supports no answer there (see form_specs.py).",
+ "answers": [
+  {
+   "slot": "t0.r0.c1",
+   "question": "Produktbezeichnung",
+   "expect": "Organic Green Coffee Colombia - Excelso EP",
+   "type": "text",
+   "facts": [
+    "product.organic_colombia_excelso.product.name"
+   ]
+  },
+  {
+   "slot": "t0.r1.c1",
+   "question": "Botanischer Name",
+   "expect": "Coffea arabica L.",
+   "type": "text",
+   "facts": [
+    "product.organic_colombia.product.botanical_name",
+    "product.organic_peru.product.botanical_name",
+    "product.brazil_natural.product.botanical_name"
+   ]
+  },
+  {
+   "slot": "t0.r2.c1",
+   "question": "Ursprungsland",
+   "expect": "Kolumbien",
+   "type": "text",
+   "facts": [
+    "site.colombia_general.organization.address.country",
+    "site.huila_mill.organization.address.country",
+    "site.narino_mill.organization.address.country",
+    "product.organic_colombia.product.origin.country"
+   ]
+  },
+  {
+   "slot": "t0.r3.c1",
+   "question": "Anbauregion",
+   "expect": "Huila und Nariño",
+   "type": "text",
+   "facts": [
+    "product.organic_colombia.product.origin.region"
+   ]
+  },
+  {
+   "slot": "t0.r4.c1",
+   "question": "Varietäten",
+   "expect": "Castillo, Caturra, Colombia",
+   "type": "text",
+   "facts": [
+    "product.organic_colombia.product.variety"
+   ]
+  },
+  {
+   "slot": "t0.r5.c1",
+   "question": "Aufbereitung",
+   "expect": "Gewaschen, sonnengetrocknet, geschält, sortiert und verpackt",
+   "type": "text",
+   "facts": [
+    "product.organic_colombia.product.process.method",
+    "product.organic_peru.product.process.method"
+   ]
+  },
+  {
+   "slot": "t0.r6.c1",
+   "question": "Qualität und Siebgröße",
+   "expect": "Excelso EP, Siebgröße 15 und größer",
+   "type": "text",
+   "facts": [
+    "product.organic_colombia_excelso.product.grade_description"
+   ]
+  },
+  {
+   "slot": "t0.r7.c1",
+   "question": "Zolltarifnummer",
+   "expect": "0901 11 00",
+   "type": "text",
+   "facts": [
+    "product.organic_colombia.product.customs_code",
+    "product.organic_peru.product.customs_code",
+    "product.brazil_natural.product.customs_code"
+   ]
+  },
+  {
+   "slot": "t1.r0.c1",
+   "question": "Wassergehalt",
+   "expect": "10.0 - 12.0 %",
+   "type": "text",
+   "facts": [
+    "product.organic_colombia.product.physical.moisture"
+   ]
+  },
+  {
+   "slot": "t1.r1.c1",
+   "question": "Defekte",
+   "expect": "Max. 12 Defekte pro 300 g",
+   "type": "text",
+   "facts": [
+    "product.organic_colombia_excelso.product.quality.defect_tolerances"
+   ]
+  },
+  {
+   "slot": "t1.r2.c1",
+   "question": "Ochratoxin A",
+   "expect": "Ochratoxin A: max. 3 µg/kg (interner Grenzwert)",
+   "type": "text",
+   "facts": [
+    "product.organic_colombia.product.contaminants.mycotoxin_limits",
+    "product.organic_peru.product.contaminants.mycotoxin_limits",
+    "product.brazil_natural.product.contaminants.mycotoxin_limits"
+   ]
+  },
+  {
+   "slot": "t1.r3.c1",
+   "question": "Mindesthaltbarkeit ab Produktion",
+   "expect": "18 Monate",
+   "type": "text",
+   "facts": [
+    "entity.colombia_sas.quality.retained_samples.retention",
+    "product.organic_colombia.product.shelf_life.from_production",
+    "product.organic_peru.product.shelf_life.from_production"
+   ]
+  },
+  {
+   "slot": "t1.r4.c1",
+   "question": "Restlaufzeit bei Anlieferung",
+   "expect": "9 Monate",
+   "type": "text",
+   "facts": [
+    "product.organic_colombia.product.shelf_life.minimum_remaining",
+    "product.organic_peru.product.shelf_life.minimum_remaining"
+   ]
+  },
+  {
+   "slot": "t1.r5.c1",
+   "question": "Lagerbedingungen",
+   "expect": "Kühl, trocken und dunkel, bei 15 bis 22 °C und 50 bis 60 % Luftfeuchte",
+   "type": "text",
+   "facts": [
+    "product.organic_colombia.product.storage.conditions",
+    "product.organic_peru.product.storage.conditions",
+    "product.brazil_natural.product.storage.conditions"
+   ]
+  },
+  {
+   "slot": "t1.r6.c1",
+   "question": "Verpackung",
+   "expect": "35-kg-Jutesack mit Polyethylen-Innensack, 20 Säcke pro Palette",
+   "type": "text",
+   "facts": [
+    "product.organic_colombia.product.packaging.description"
+   ]
+  },
+  {
+   "slot": "t2.r1.c1",
+   "question": "Glutenhaltiges Getreide",
+   "expect": "Nein",
+   "type": "text",
+   "facts": []
+  },
+  {
+   "slot": "t2.r1.c2",
+   "question": "Glutenhaltiges Getreide",
+   "expect": "Nein",
+   "type": "text",
+   "facts": []
+  },
+  {
+   "slot": "t2.r2.c1",
+   "question": "Krebstiere",
+   "expect": "Nein",
+   "type": "text",
+   "facts": []
+  },
+  {
+   "slot": "t2.r2.c2",
+   "question": "Krebstiere",
+   "expect": "Nein",
+   "type": "text",
+   "facts": []
+  },
+  {
+   "slot": "t2.r3.c1",
+   "question": "Eier",
+   "expect": "Nein",
+   "type": "text",
+   "facts": []
+  },
+  {
+   "slot": "t2.r3.c2",
+   "question": "Eier",
+   "expect": "Nein",
+   "type": "text",
+   "facts": []
+  },
+  {
+   "slot": "t2.r4.c1",
+   "question": "Fisch",
+   "expect": "Nein",
+   "type": "text",
+   "facts": []
+  },
+  {
+   "slot": "t2.r4.c2",
+   "question": "Fisch",
+   "expect": "Nein",
+   "type": "text",
+   "facts": []
+  },
+  {
+   "slot": "t2.r5.c1",
+   "question": "Erdnüsse",
+   "expect": "Nein",
+   "type": "text",
+   "facts": []
+  },
+  {
+   "slot": "t2.r5.c2",
+   "question": "Erdnüsse",
+   "expect": "Nein",
+   "type": "text",
+   "facts": []
+  },
+  {
+   "slot": "t2.r6.c1",
+   "question": "Soja",
+   "expect": "Nein",
+   "type": "text",
+   "facts": []
+  },
+  {
+   "slot": "t2.r6.c2",
+   "question": "Soja",
+   "expect": "Nein",
+   "type": "text",
+   "facts": []
+  },
+  {
+   "slot": "t2.r7.c1",
+   "question": "Milch",
+   "expect": "Nein",
+   "type": "text",
+   "facts": []
+  },
+  {
+   "slot": "t2.r7.c2",
+   "question": "Milch",
+   "expect": "Nein",
+   "type": "text",
+   "facts": []
+  },
+  {
+   "slot": "t2.r8.c1",
+   "question": "Schalenfrüchte",
+   "expect": "Nein",
+   "type": "text",
+   "facts": []
+  },
+  {
+   "slot": "t2.r8.c2",
+   "question": "Schalenfrüchte",
+   "expect": "Nein",
+   "type": "text",
+   "facts": []
+  },
+  {
+   "slot": "t2.r9.c1",
+   "question": "Sellerie",
+   "expect": "Nein",
+   "type": "text",
+   "facts": []
+  },
+  {
+   "slot": "t2.r9.c2",
+   "question": "Sellerie",
+   "expect": "Nein",
+   "type": "text",
+   "facts": []
+  },
+  {
+   "slot": "t2.r10.c1",
+   "question": "Senf",
+   "expect": "Nein",
+   "type": "text",
+   "facts": []
+  },
+  {
+   "slot": "t2.r10.c2",
+   "question": "Senf",
+   "expect": "Nein",
+   "type": "text",
+   "facts": []
+  },
+  {
+   "slot": "t2.r11.c1",
+   "question": "Sesam",
+   "expect": "Nein",
+   "type": "text",
+   "facts": []
+  },
+  {
+   "slot": "t2.r11.c2",
+   "question": "Sesam",
+   "expect": "Nein",
+   "type": "text",
+   "facts": []
+  },
+  {
+   "slot": "t2.r12.c1",
+   "question": "Sulfite",
+   "expect": "Nein",
+   "type": "text",
+   "facts": []
+  },
+  {
+   "slot": "t2.r12.c2",
+   "question": "Sulfite",
+   "expect": "Nein",
+   "type": "text",
+   "facts": []
+  },
+  {
+   "slot": "t2.r13.c1",
+   "question": "Lupinen",
+   "expect": "Nein",
+   "type": "text",
+   "facts": []
+  },
+  {
+   "slot": "t2.r13.c2",
+   "question": "Lupinen",
+   "expect": "Nein",
+   "type": "text",
+   "facts": []
+  },
+  {
+   "slot": "t2.r14.c1",
+   "question": "Weichtiere",
+   "expect": "Nein",
+   "type": "text",
+   "facts": []
+  },
+  {
+   "slot": "t2.r14.c2",
+   "question": "Weichtiere",
+   "expect": "Nein",
+   "type": "text",
+   "facts": []
+  },
+  {
+   "slot": "t3.r0.c1",
+   "question": "Name",
+   "expect": "Max Mustermann",
+   "type": "text",
+   "facts": [
+    "person.max_mustermann.person.name"
+   ]
+  },
+  {
+   "slot": "t3.r1.c1",
+   "question": "Datum",
+   "expect": "03.12.2026",
+   "type": "completion_date",
+   "facts": []
+  }
+ ],
+ "choices": [
+  {
+   "group": "t0.r8",
+   "question": "Bio-Ware | Ja Nein",
+   "options": {
+    "t0.r8.c1.native_checkbox.0": "Yes",
+    "t0.r8.c1.native_checkbox.1": "No"
+   },
+   "expect": [
+    "t0.r8.c1.native_checkbox.0"
+   ]
+  },
+  {
+   "group": "t1.r7",
+   "question": "Gentechnikfrei | Ja Nein",
+   "options": {
+    "t1.r7.c1.native_checkbox.0": "Yes",
+    "t1.r7.c1.native_checkbox.1": "No"
+   },
+   "expect": [
+    "t1.r7.c1.native_checkbox.0"
+   ]
+  },
+  {
+   "group": "t1.r8",
+   "question": "Bestrahlt | Ja Nein",
+   "options": {
+    "t1.r8.c1.native_checkbox.0": "Yes",
+    "t1.r8.c1.native_checkbox.1": "No"
+   },
+   "expect": [
+    "t1.r8.c1.native_checkbox.1"
+   ]
+  },
+  {
+   "group": "t1.r9",
+   "question": "Vegan | Ja Nein",
+   "options": {
+    "t1.r9.c1.native_checkbox.0": "Yes",
+    "t1.r9.c1.native_checkbox.1": "No"
+   },
+   "expect": [
+    "t1.r9.c1.native_checkbox.0"
+   ]
+  }
+ ],
+ "manual": [
+  {
+   "slot": "t3.r2.c1",
+   "question": "Unterschrift"
+  }
+ ],
+ "blank": [],
+ "todo": [],
+ "signer": "max_mustermann",
+ "product": "organic_colombia_excelso"
+}

@@ -1,0 +1,29 @@
+.venv/
+__pycache__/
+*.pyc
+*.numbers
+
+.env
+.env.*
+!.env.example
+
+.idea/
+
+# Personal development configuration can contain API credentials.
+.run/Limbua AI development.run.xml
+
+output/
+tmp/
+data/history/
+demo/data/history/
+# Learning suggestions hold company answers (learning/store.py).
+data/learning/
+demo/data/learning/
+frontend/node_modules/
+frontend/dist/
+frontend/*.tsbuildinfo
+
+.DS_Store
+
+# Marker written by the public export (scripts/publish/export.py)
+.limbua-export

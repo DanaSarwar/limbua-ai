@@ -1,0 +1,243 @@
+{
+ "schema_version": 1,
+ "form": "specimen_trading",
+ "blank_file": "examples/Specimen_Trading_Vendor_Questionnaire_Blank.docx",
+ "reference_file": "examples/Specimen_Trading_Vendor_Questionnaire_Filled.docx",
+ "reference_date": "2026-12-03",
+ "status": "generated",
+ "held_out": true,
+ "notes": "Generated from the demo Knowledge by scripts/demo_company/forms.py: the filled version holds what the application should answer. Blank rows in it are deliberate: Knowledge supports no answer there (see form_specs.py).",
+ "answers": [
+  {
+   "slot": "p3",
+   "question": "Legal company name:",
+   "expect": "Wolkenbohne USA LLC",
+   "type": "text",
+   "facts": [
+    "entity.usa_llc.organization.legal_name"
+   ]
+  },
+  {
+   "slot": "p4",
+   "question": "Street address:",
+   "expect": "1 Sample Street",
+   "type": "text",
+   "facts": [
+    "entity.usa_llc.organization.address.street"
+   ]
+  },
+  {
+   "slot": "p5",
+   "question": "City:",
+   "expect": "Sampletown",
+   "type": "text",
+   "facts": [
+    "entity.usa_llc.organization.address.city",
+    "entity.usa_llc.questionnaire.completion.place"
+   ]
+  },
+  {
+   "slot": "p6",
+   "question": "Phone number:",
+   "expect": "+1 202-555-0143",
+   "type": "text",
+   "facts": [
+    "entity.usa_llc.organization.phone"
+   ]
+  },
+  {
+   "slot": "p7",
+   "question": "Website:",
+   "expect": "www.wolkenbohne.example",
+   "type": "text",
+   "facts": [
+    "entity.germany_gmbh.organization.website",
+    "entity.usa_llc.organization.website"
+   ]
+  },
+  {
+   "slot": "p8",
+   "question": "Name of the producer:",
+   "expect": "Wolkenbohne Colombia S.A.S.",
+   "type": "text",
+   "facts": [
+    "entity.colombia_sas.organization.legal_name"
+   ]
+  },
+  {
+   "slot": "p9",
+   "question": "Country of production:",
+   "expect": "Colombia",
+   "type": "text",
+   "facts": [
+    "site.colombia_general.organization.address.country",
+    "site.huila_mill.organization.address.country",
+    "site.narino_mill.organization.address.country",
+    "product.organic_colombia.product.origin.country"
+   ]
+  },
+  {
+   "slot": "t0.r1.c1",
+   "question": "Primary",
+   "expect": "Max Mustermann",
+   "type": "text",
+   "facts": [
+    "person.max_mustermann.person.name"
+   ]
+  },
+  {
+   "slot": "t0.r1.c2",
+   "question": "Primary",
+   "expect": "+49 30 23125 102",
+   "type": "text",
+   "facts": [
+    "person.max_mustermann.person.phone"
+   ]
+  },
+  {
+   "slot": "t0.r1.c3",
+   "question": "Primary",
+   "expect": "max.mustermann@wolkenbohne.example",
+   "type": "text",
+   "facts": [
+    "person.max_mustermann.person.email"
+   ]
+  },
+  {
+   "slot": "t0.r2.c1",
+   "question": "Secondary",
+   "expect": "Jonas Beispiel",
+   "type": "text",
+   "facts": [
+    "person.jonas_beispiel.person.name"
+   ]
+  },
+  {
+   "slot": "t0.r2.c2",
+   "question": "Secondary",
+   "expect": "+49 30 23125 104",
+   "type": "text",
+   "facts": [
+    "person.jonas_beispiel.person.phone"
+   ]
+  },
+  {
+   "slot": "t0.r2.c3",
+   "question": "Secondary",
+   "expect": "jonas.beispiel@wolkenbohne.example",
+   "type": "text",
+   "facts": [
+    "person.jonas_beispiel.person.email"
+   ]
+  },
+  {
+   "slot": "p17",
+   "question": "How is waste disposed of?",
+   "expect": "Coffee husks are used as fuel or compost; other waste goes to a licensed company.",
+   "type": "text",
+   "facts": [
+    "entity.colombia_sas.waste.disposal",
+    "entity.peru_sac.waste.disposal"
+   ]
+  },
+  {
+   "slot": "p22",
+   "question": "Printed name:",
+   "expect": "Sam Sample",
+   "type": "text",
+   "facts": [
+    "person.sam_sample.person.name"
+   ]
+  },
+  {
+   "slot": "p23",
+   "question": "Title:",
+   "expect": "Sales Manager USA",
+   "type": "text",
+   "facts": [
+    "person.sam_sample.person.function"
+   ]
+  },
+  {
+   "slot": "p24",
+   "question": "Date:",
+   "expect": "03.12.2026",
+   "type": "completion_date",
+   "facts": []
+  }
+ ],
+ "choices": [
+  {
+   "group": "p12",
+   "question": "Is the producer certified to the USDA organic standard (NOP)? Yes No",
+   "options": {
+    "p12.parenthesized_marker.0": "Yes",
+    "p12.parenthesized_marker.1": "No"
+   },
+   "expect": [
+    "p12.parenthesized_marker.0"
+   ]
+  },
+  {
+   "group": "p13",
+   "question": "Is the producer Kosher certified? Yes No",
+   "options": {
+    "p13.parenthesized_marker.0": "Yes",
+    "p13.parenthesized_marker.1": "No"
+   },
+   "expect": []
+  },
+  {
+   "group": "p14",
+   "question": "Is the facility registered with the FDA? Yes No",
+   "options": {
+    "p14.parenthesized_marker.0": "Yes",
+    "p14.parenthesized_marker.1": "No"
+   },
+   "expect": []
+  },
+  {
+   "group": "p15",
+   "question": "Is forced labour prohibited by the producer? Yes No",
+   "options": {
+    "p15.parenthesized_marker.0": "Yes",
+    "p15.parenthesized_marker.1": "No"
+   },
+   "expect": [
+    "p15.parenthesized_marker.0"
+   ]
+  },
+  {
+   "group": "p16",
+   "question": "Is the coffee free of deforestation after 31 December 2020? Yes No",
+   "options": {
+    "p16.parenthesized_marker.0": "Yes",
+    "p16.parenthesized_marker.1": "No"
+   },
+   "expect": [
+    "p16.parenthesized_marker.0"
+   ]
+  }
+ ],
+ "manual": [
+  {
+   "slot": "p19",
+   "question": "Bank name:"
+  },
+  {
+   "slot": "p20",
+   "question": "Bank account and routing number:"
+  },
+  {
+   "slot": "p25",
+   "question": "Signature:"
+  }
+ ],
+ "blank": [
+  "t0.r0.c0"
+ ],
+ "todo": [],
+ "signer": "sam_sample",
+ "product": "none",
+ "respondent": "usa_llc"
+}

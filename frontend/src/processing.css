@@ -1,0 +1,26 @@
+/* Preparation stages (while preparing) and preparation notes (in the review's details drawer). */
+.preparation-progress ol { display: grid; gap: 14px; margin: 0; padding: 20px 24px; list-style: none; }
+.preparation-progress li { display: flex; align-items: center; gap: 12px; color: var(--faint); font-size: 14px; }
+.preparation-progress .stage-marker { display: grid; place-items: center; flex: none; width: 26px; height: 26px; border: 1px solid var(--line-strong); border-radius: 50%; font-size: 12px; font-weight: 650; }
+.preparation-progress .current { color: var(--ink-strong); font-weight: 650; }
+.preparation-progress .current .stage-marker { border-color: var(--teal); background: var(--teal); color: #fff; box-shadow: 0 0 0 4px var(--teal-soft); }
+.preparation-progress .done { color: var(--ink-soft); }
+.preparation-progress .done .stage-marker { border-color: #b9dbc8; background: var(--green-soft); color: var(--green); }
+.processing-activity { padding: 12px 24px; border-top: 1px solid var(--line); background: var(--teal-softer); color: #1d5c57; font-size: 13px; line-height: 1.5; }
+.processing-activity[role="alert"] { background: var(--red-soft); color: var(--red); }
+
+.preparation-notes { color: var(--ink-soft); font-size: 13px; line-height: 1.55; }
+.preparation-notes > * + * { margin-top: 12px; }
+.preparation-incomplete { padding: 10px 12px; border: 1px solid var(--amber-line); border-radius: var(--radius-sm); background: var(--amber-soft); color: #7a4307; }
+.preparation-notes details > summary { color: var(--ink-strong); font-weight: 650; cursor: pointer; }
+.preparation-notes ul { margin: 8px 0 0; padding-left: 18px; }
+.preparation-notes li + li { margin-top: 8px; }
+.preparation-notes li strong, .preparation-notes li span { display: block; }
+.excluded-locations li span { color: var(--muted); white-space: pre-line; overflow-wrap: anywhere; }
+.run-details > summary { display: flex; align-items: baseline; gap: 6px; list-style: none; font-weight: 500; }
+.run-details > summary::-webkit-details-marker { display: none; }
+.run-details-more { margin-left: auto; color: var(--teal); font-weight: 650; }
+.run-details-more::after { content: ' ▾'; }
+.run-details[open] .run-details-more::after { content: ' ▴'; }
+.run-details-body > * { margin: 8px 0 0; }
+.run-details-heading { color: var(--ink-strong); font-weight: 650; }

@@ -1,0 +1,5 @@
+openpyxl
+python-docx
+pydantic
+openai
+httpx

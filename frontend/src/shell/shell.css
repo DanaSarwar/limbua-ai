@@ -1,0 +1,72 @@
+/* App frame: one sidebar on the left, the page on the right. */
+.app-frame { display: grid; grid-template-columns: var(--sidebar) minmax(0, 1fr); min-height: 100vh; transition: grid-template-columns .22s ease; }
+.app-frame { --frame-sidebar: var(--sidebar); }
+.app-frame.collapsed { --frame-sidebar: var(--sidebar-collapsed); grid-template-columns: var(--sidebar-collapsed) minmax(0, 1fr); }
+.app-main { min-width: 0; }
+
+.sidebar { position: sticky; top: 0; display: flex; flex-direction: column; height: 100vh; padding: 14px 10px 10px; overflow-y: auto; border-right: 1px solid var(--line); background: var(--surface); }
+.sidebar-top { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 4px; min-height: 38px; margin: 0 0 18px 4px; }
+.sidebar-brand { display: flex; align-items: center; gap: 10px; min-width: 0; padding: 4px; border: none; border-radius: var(--radius-sm); background: none; color: var(--ink-strong); text-align: left; transition: opacity .12s; }
+.sidebar-brand:hover { background: var(--surface-muted); }
+.sidebar-brand strong { overflow: hidden; font-size: 15.5px; letter-spacing: -.02em; white-space: nowrap; transition: opacity .15s, max-width .22s; max-width: 140px; }
+.brand-mark { position: relative; display: block; flex: none; width: 30px; height: 30px; overflow: hidden; }
+.brand-mark img { position: absolute; top: 0; left: -15px; width: 60px; max-width: none; height: auto; }
+.nav-list { display: flex; flex-direction: column; gap: 1px; margin: 0; padding: 0; list-style: none; }
+.nav-caption { max-height: 30px; margin: 18px 12px 6px; overflow: hidden; color: var(--faint); font-size: 11px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; white-space: nowrap; transition: opacity .15s, max-height .22s, margin .22s; }
+.nav-item { display: flex; align-items: center; gap: 11px; width: 100%; min-height: 36px; padding: 6px 10px; border: none; border-radius: 8px; background: none; color: var(--ink-soft); font-size: 13.5px; font-weight: 550; text-align: left; }
+.nav-item .icon { color: var(--faint); }
+.nav-item:hover { background: var(--surface-muted); color: var(--ink); }
+.nav-item.active { background: var(--teal-soft); color: var(--teal); font-weight: 650; }
+.nav-item.active .icon { color: var(--teal); }
+.nav-text { display: flex; flex: 1; flex-direction: column; min-width: 0; max-width: 180px; overflow: hidden; transition: opacity .15s, max-width .22s; }
+.nav-text > span { white-space: nowrap; }
+.nav-text small { overflow: hidden; color: var(--muted); font-size: 11.5px; font-weight: 500; text-overflow: ellipsis; white-space: nowrap; }
+.nav-bottom { margin-top: auto; padding-top: 14px; }
+.nav-toggle { flex: none; color: var(--faint); }
+
+/* Collapsed: icons only, names as tooltips. Names fade and narrow, so folding slides instead of jumping. */
+/* Folded, the fold button takes the logo's place: same row, same height, so it never jumps.
+   The logo shows until the pointer or keyboard reaches the button. */
+.sidebar.collapsed .sidebar-top { justify-content: center; margin-left: 0; }
+.sidebar.collapsed .nav-toggle { position: absolute; inset: 0; width: 32px; height: 32px; margin: auto; opacity: 0; transition: opacity .12s; }
+.sidebar.collapsed .sidebar-top:hover .nav-toggle, .sidebar.collapsed .nav-toggle:focus-visible { opacity: 1; background: var(--surface-muted); color: var(--ink); }
+.sidebar.collapsed .sidebar-top:hover .sidebar-brand, .sidebar.collapsed .sidebar-top:has(.nav-toggle:focus-visible) .sidebar-brand { opacity: 0; }
+.sidebar.collapsed .sidebar-brand strong, .sidebar.collapsed .nav-text { max-width: 0; opacity: 0; }
+.sidebar.collapsed .sidebar-brand { gap: 0; }
+.sidebar.collapsed .nav-caption { max-height: 0; margin: 7px 12px; opacity: 0; }
+.sidebar.collapsed .nav-caption + .nav-list { padding-top: 7px; border-top: 1px solid var(--line); }
+.sidebar.collapsed .nav-item { position: relative; gap: 0; padding: 6px 13px; }
+.sidebar.collapsed .nav-item .count, .sidebar.collapsed .nav-item .dot { position: absolute; top: -3px; right: -3px; }
+.sidebar.collapsed .nav-item .count { min-width: 18px; height: 16px; padding: 0 4px; font-size: 9.5px; box-shadow: 0 0 0 2px var(--surface); }
+@media (prefers-reduced-motion: reduce) { .app-frame, .nav-text, .nav-caption, .sidebar-brand strong { transition: none; } }
+
+/* A slim bar for the questionnaire steps, at the top of the questionnaire pages. */
+.steps-bar { display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 28px; border-bottom: 1px solid var(--line); background: var(--surface); }
+.steps-bar ol { display: flex; align-items: center; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.steps-bar li { display: flex; align-items: center; gap: 7px; color: var(--faint); font-size: 12.5px; font-weight: 600; white-space: nowrap; }
+.steps-bar li:not(:last-child)::after { content: ''; width: 22px; height: 1px; margin-left: 2px; background: var(--line-strong); }
+.steps-bar li.active { color: var(--ink-strong); }
+.steps-bar li.complete { color: var(--green); }
+.step-number { display: grid; place-items: center; flex: none; width: 22px; height: 22px; border: 1px solid var(--line-strong); border-radius: 50%; font-size: 11px; }
+.active .step-number { border-color: var(--teal); background: var(--teal); color: #fff; }
+.complete .step-number { border-color: #b9dbc8; background: var(--green-soft); color: var(--green); }
+.steps-bar .steps-file { overflow: hidden; margin-left: auto; color: var(--muted); font-size: 12.5px; text-overflow: ellipsis; white-space: nowrap; }
+
+@media (max-width: 900px) {
+  .app-frame, .app-frame.collapsed { grid-template-columns: var(--sidebar-collapsed) minmax(0, 1fr); }
+  .sidebar .sidebar-top { justify-content: center; margin-left: 0; }
+  .sidebar .sidebar-brand strong, .sidebar .nav-text { max-width: 0; opacity: 0; }
+  .sidebar .nav-caption { max-height: 0; margin: 7px 12px; opacity: 0; }
+  .sidebar .nav-item { position: relative; gap: 0; padding: 6px 13px; }
+  .sidebar .nav-item .count, .sidebar .nav-item .dot { position: absolute; top: -3px; right: -3px; }
+  .sidebar .nav-item .count { min-width: 18px; height: 16px; padding: 0 4px; font-size: 9.5px; box-shadow: 0 0 0 2px var(--surface); }
+  .sidebar .nav-toggle { display: none; }
+  .steps-bar { padding: 0 16px; overflow-x: auto; }
+  .steps-bar .step-label { display: none; }
+  .steps-bar li.active .step-label { display: inline; }
+}
+
+/* The question-list review's fixed bottom bar starts beside the sidebar. */
+.app-frame .review-shell { --review-nav-width: var(--sidebar); }
+.app-frame.collapsed .review-shell { --review-nav-width: var(--sidebar-collapsed); }
+@media (max-width: 900px) { .app-frame .review-shell { --review-nav-width: var(--sidebar-collapsed); } }

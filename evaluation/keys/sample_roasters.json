@@ -1,0 +1,285 @@
+{
+ "schema_version": 1,
+ "form": "sample_roasters",
+ "blank_file": "examples/Sample_Roasters_Supplier_Approval_Blank.xlsx",
+ "reference_file": "examples/Sample_Roasters_Supplier_Approval_Filled.xlsx",
+ "reference_date": "2026-12-03",
+ "status": "generated",
+ "held_out": false,
+ "notes": "Generated from the demo Knowledge by scripts/demo_company/forms.py: the filled version holds what the application should answer. Blank rows in it are deliberate: Knowledge supports no answer there (see form_specs.py).",
+ "answers": [
+  {
+   "slot": "s0.r3.c1",
+   "question": "Company name",
+   "expect": "Wolkenbohne GmbH",
+   "type": "text",
+   "facts": [
+    "entity.germany_gmbh.organization.legal_name"
+   ]
+  },
+  {
+   "slot": "s0.r4.c1",
+   "question": "Address",
+   "expect": "Musterstraße 1, 12345 Musterstadt, Germany",
+   "type": "text",
+   "facts": [
+    "entity.germany_gmbh.organization.address.full"
+   ]
+  },
+  {
+   "slot": "s0.r5.c1",
+   "question": "Phone",
+   "expect": "+49 30 23125 100",
+   "type": "text",
+   "facts": [
+    "entity.germany_gmbh.organization.phone"
+   ]
+  },
+  {
+   "slot": "s0.r6.c1",
+   "question": "Organic control body code",
+   "expect": "XX-ÖKO-000",
+   "type": "text",
+   "facts": [
+    "entity.germany_gmbh.certification.organic.control_numbers"
+   ]
+  },
+  {
+   "slot": "s0.r7.c1",
+   "question": "Quality contact",
+   "expect": "Max Mustermann",
+   "type": "text",
+   "facts": [
+    "person.max_mustermann.person.name"
+   ]
+  },
+  {
+   "slot": "s0.r8.c1",
+   "question": "Quality contact e-mail",
+   "expect": "max.mustermann@wolkenbohne.example",
+   "type": "text",
+   "facts": [
+    "person.max_mustermann.person.email"
+   ]
+  },
+  {
+   "slot": "s0.r11.c1",
+   "question": "Producer name",
+   "expect": "Wolkenbohne Perú S.A.C.",
+   "type": "text",
+   "facts": [
+    "entity.peru_sac.organization.legal_name"
+   ]
+  },
+  {
+   "slot": "s0.r12.c1",
+   "question": "Producer address",
+   "expect": "Avenida Modelo 20, Cajamarca, Peru",
+   "type": "text",
+   "facts": [
+    "entity.peru_sac.organization.address.full",
+    "site.cajamarca_mill.facility.address.full"
+   ]
+  },
+  {
+   "slot": "s0.r13.c1",
+   "question": "Number of employees",
+   "expect": "27 employees",
+   "type": "text",
+   "facts": [
+    "entity.peru_sac.organization.employee_count"
+   ]
+  },
+  {
+   "slot": "s0.r14.c1",
+   "question": "Is the producer BRCGS certified?",
+   "expect": "Yes",
+   "type": "text",
+   "facts": []
+  },
+  {
+   "slot": "s0.r16.c1",
+   "question": "Is the producer Rainforest Alliance certified?",
+   "expect": "Yes",
+   "type": "text",
+   "facts": []
+  },
+  {
+   "slot": "s0.r17.c1",
+   "question": "Is the producer certified organic (EU)?",
+   "expect": "Yes",
+   "type": "text",
+   "facts": []
+  },
+  {
+   "slot": "s0.r20.c1",
+   "question": "Is a HACCP plan in place?",
+   "expect": "Yes",
+   "type": "text",
+   "facts": []
+  },
+  {
+   "slot": "s0.r21.c1",
+   "question": "Which critical control points do you have?",
+   "expect": "CCP 1: metal detection of the bagged coffee",
+   "type": "text",
+   "facts": [
+    "entity.colombia_sas.food_safety.haccp.oprp_ccp_steps",
+    "entity.peru_sac.food_safety.haccp.oprp_ccp_steps"
+   ]
+  },
+  {
+   "slot": "s0.r22.c1",
+   "question": "Are magnets fitted on all lines?",
+   "expect": "No",
+   "type": "text",
+   "facts": []
+  },
+  {
+   "slot": "s0.r23.c1",
+   "question": "How quickly can you give traceability data?",
+   "expect": "24 hours",
+   "type": "text",
+   "facts": [
+    "entity.peru_sac.traceability.information_response_time"
+   ]
+  },
+  {
+   "slot": "s0.r24.c1",
+   "question": "Pest control provider",
+   "expect": "Control Modelo",
+   "type": "text",
+   "facts": [
+    "entity.peru_sac.hygiene.pest_control.provider"
+   ]
+  },
+  {
+   "slot": "s0.r25.c1",
+   "question": "Pest control visits",
+   "expect": "Every two weeks",
+   "type": "text",
+   "facts": [
+    "entity.peru_sac.hygiene.pest_control.frequency"
+   ]
+  },
+  {
+   "slot": "s0.r26.c1",
+   "question": "Do you test for heavy metals?",
+   "expect": "Yes",
+   "type": "text",
+   "facts": []
+  },
+  {
+   "slot": "s0.r29.c1",
+   "question": "Product",
+   "expect": "Organic Green Coffee Peru",
+   "type": "text",
+   "facts": [
+    "product.organic_peru.product.name"
+   ]
+  },
+  {
+   "slot": "s0.r30.c1",
+   "question": "Varieties",
+   "expect": "Typica, Bourbon, Caturra",
+   "type": "text",
+   "facts": [
+    "product.organic_peru.product.variety"
+   ]
+  },
+  {
+   "slot": "s0.r31.c1",
+   "question": "Harvest period",
+   "expect": "May to September",
+   "type": "text",
+   "facts": [
+    "product.organic_peru.product.harvest_period"
+   ]
+  },
+  {
+   "slot": "s0.r32.c1",
+   "question": "Moisture",
+   "expect": "10.5 - 12.0 %",
+   "type": "text",
+   "facts": [
+    "product.organic_peru.product.physical.moisture"
+   ]
+  },
+  {
+   "slot": "s0.r33.c1",
+   "question": "Cup score",
+   "expect": "At least 82 points",
+   "type": "text",
+   "facts": [
+    "product.organic_peru.product.quality.cup_score"
+   ]
+  },
+  {
+   "slot": "s0.r34.c1",
+   "question": "Shelf life",
+   "expect": "18 months",
+   "type": "text",
+   "facts": [
+    "entity.colombia_sas.quality.retained_samples.retention",
+    "product.organic_colombia.product.shelf_life.from_production",
+    "product.organic_peru.product.shelf_life.from_production"
+   ]
+  },
+  {
+   "slot": "s0.r35.c1",
+   "question": "Bag size",
+   "expect": "69 kg",
+   "type": "text",
+   "facts": [
+    "product.organic_peru.product.packaging.net_weight"
+   ]
+  },
+  {
+   "slot": "s0.r36.c1",
+   "question": "Are all coffee plots geolocated (EUDR)?",
+   "expect": "Yes",
+   "type": "text",
+   "facts": []
+  },
+  {
+   "slot": "s0.r39.c1",
+   "question": "Completed by",
+   "expect": "Erika Mustermann",
+   "type": "text",
+   "facts": [
+    "entity.germany_gmbh.organization.legal_representative",
+    "person.erika_mustermann.person.name"
+   ]
+  },
+  {
+   "slot": "s0.r40.c1",
+   "question": "Position",
+   "expect": "Managing Director",
+   "type": "text",
+   "facts": [
+    "person.erika_mustermann.person.function"
+   ]
+  },
+  {
+   "slot": "s0.r41.c1",
+   "question": "Date",
+   "expect": "03.12.2026",
+   "type": "completion_date",
+   "facts": []
+  }
+ ],
+ "choices": [],
+ "manual": [],
+ "blank": [
+  "s0.r0.c1",
+  "s0.r2.c1",
+  "s0.r10.c1",
+  "s0.r15.c1",
+  "s0.r19.c1",
+  "s0.r28.c1",
+  "s0.r38.c1"
+ ],
+ "todo": [],
+ "signer": "erika_mustermann",
+ "product": "organic_peru"
+}
